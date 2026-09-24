@@ -1,0 +1,37 @@
+﻿python.exe : D:\py_project\GMCM2026_E\code\q2\t2_mat.py:49: UserWarning: enable_nested_tensor is True, but self.use_nes
+ted_tensor is False because encoder_layer.norm_first was True
+所在位置 C:\Users\18706\AppData\Local\Temp\genie-ps-1790219920244-alobug.ps1:954 字符: 30
++ ... GMCM2026_E; & "C:\Users\18706\AppData\Local\Programs\Python\Python313 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\py_project\G..._first was True:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+2026-09-24 11:18:46,867 [INFO] ����4 ���� 20 �������� mat_full.pt
+2026-09-24 11:18:47,734 [INFO] [01] Positive score=+0.206 conf=0.510 ����ģ̬=text Ȩ�� T=0.746 A=0.033 V=0.221
+2026-09-24 11:18:48,481 [INFO] [02] Positive score=+0.195 conf=0.548 ����ģ̬=text Ȩ�� T=0.948 A=0.023 V=0.028
+2026-09-24 11:18:49,506 [INFO] [03] Neutral score=-0.094 conf=0.440 ����ģ̬=text Ȩ�� T=0.862 A=0.040 V=0.098
+2026-09-24 11:18:50,448 [INFO] [04] Negative score=-0.540 conf=0.783 ����ģ̬=text Ȩ�� T=0.919 A=0.015 V=0.066
+2026-09-24 11:18:51,114 [INFO] [05] Positive score=+0.706 conf=0.887 ����ģ̬=text Ȩ�� T=0.542 A=0.021 V=0.436
+2026-09-24 11:18:52,202 [INFO] [06] Positive score=+0.143 conf=0.477 ����ģ̬=text Ȩ�� T=0.882 A=0.042 V=0.076
+2026-09-24 11:18:53,636 [INFO] [07] Positive score=+0.722 conf=0.911 ����ģ̬=text Ȩ�� T=0.728 A=0.029 V=0.243
+2026-09-24 11:18:54,290 [INFO] [08] Positive score=+0.335 conf=0.717 ����ģ̬=text Ȩ�� T=0.852 A=0.045 V=0.103
+2026-09-24 11:18:54,978 [INFO] [09] Negative score=-2.591 conf=0.993 ����ģ̬=text Ȩ�� T=0.735 A=0.040 V=0.226
+2026-09-24 11:18:55,988 [INFO] [10] Negative score=-2.570 conf=0.992 ����ģ̬=text Ȩ�� T=0.945 A=0.008 V=0.047
+2026-09-24 11:18:56,593 [INFO] [11] Negative score=-1.486 conf=0.969 ����ģ̬=text Ȩ�� T=0.971 A=0.013 V=0.016
+2026-09-24 11:18:58,031 [INFO] [12] Negative score=-1.296 conf=0.968 ����ģ̬=text Ȩ�� T=0.910 A=0.048 V=0.043
+2026-09-24 11:18:58,528 [INFO] [13] Positive score=+0.261 conf=0.513 ����ģ̬=text Ȩ�� T=0.953 A=0.047 V=0.000
+2026-09-24 11:18:59,716 [INFO] [14] Neutral score=+0.177 conf=0.557 ����ģ̬=text Ȩ�� T=0.870 A=0.037 V=0.093
+2026-09-24 11:19:00,456 [INFO] [15] Positive score=+0.818 conf=0.921 ����ģ̬=text Ȩ�� T=0.774 A=0.009 V=0.217
+2026-09-24 11:19:00,930 [INFO] [16] Negative score=-2.537 conf=0.994 ����ģ̬=text Ȩ�� T=0.581 A=0.039 V=0.380
+2026-09-24 11:19:01,800 [INFO] [17] Positive score=+1.598 conf=0.990 ����ģ̬=text Ȩ�� T=0.794 A=0.025 V=0.181
+2026-09-24 11:19:03,125 [INFO] [18] Neutral score=-0.003 conf=0.635 ����ģ̬=text Ȩ�� T=0.872 A=0.049 V=0.079
+2026-09-24 11:19:04,244 [INFO] [19] Positive score=+1.546 conf=0.970 ����ģ̬=text Ȩ�� T=0.941 A=0.006 V=0.052
+2026-09-24 11:19:05,257 [INFO] [20] Positive score=+0.631 conf=0.899 ����ģ̬=text Ȩ�� T=0.736 A=0.033 V=0.232
+2026-09-24 11:19:05,264 [INFO] ���Ϳ� �� d:\py_project\GMCM2026_E\output\q3\q3_predictions_explanations.csv
+2026-09-24 11:19:05,265 [INFO] ���ܣ�{"n": 20, "pred_distribution": {"Positive": 11, "Negative": 6, "Neutral": 3}, "main
+_modality_distribution": {"text": 20}, "mean_weight": {"text": 0.8280799999999999, "audio": 0.030044999999999995, "visi
+on": 0.14189500000000002}, "mean_gate": {"text": 0.34199999999999997, "audio": 0.33171000000000006, "vision": 0.32628},
+ "mean_contribution": {"text": 0.8280799999999999, "audio": 0.030044999999999995, "vision": 0.14189500000000002}, "mean
+_concentration": {"text": 0.20583, "audio": 0.05332000000000001, "vision": 0.07152499999999999}, "vision_fully_missing_
+n": 1, "keyframes_saved": 57}

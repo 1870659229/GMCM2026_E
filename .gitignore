@@ -1,0 +1,69 @@
+# =====================================================================
+# GMCM2026_E .gitignore
+# 原则：只入库「可复现的代码 / 文档 / 小体积结果」；
+#       原始数据、预训练权重、第三方工具、可再生的打包产物一律忽略。
+# =====================================================================
+
+# ---------- 1. 原始数据与题面附件（约 3.8 GB，含 140 mp4 + 102 pkl） ----------
+E题/
+
+# ---------- 2. 预训练模型权重目录（约 1.6 GB，走魔搭重新下载即可） ----------
+models/
+
+# ---------- 3. 第三方工具（OpenFace 2.2.0，约 443 MB） ----------
+tools/
+
+# ---------- 4. 下载的参考文献 PDF ----------
+downloads/
+
+# ---------- 5. 模型权重文件（全项目 .pt 合计约 909 MB） ----------
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+# 注：models/*.bin 已被上面的 models/ 目录规则覆盖
+
+# ---------- 6. 大型数据中间件 ----------
+*.pkl
+output/q1/work/
+output/q2/cloud/*.tar.gz
+
+# ---------- 7. 可再生的打包产物（重新跑打包脚本即可生成） ----------
+*.zip
+*.tar.gz
+
+# ---------- 8. 一次性 smoke / 试跑产物 ----------
+output/q2/t21_smoke/
+output/q2/t22_smoke/
+output/q2/variants_exp_smoke/
+output/q2/q2_smoke_predictions.csv
+output/q2/smoke_metrics.json
+
+# ---------- 9. 已废弃的旧版图备份与低分辨率预览（预览图不进提交包） ----------
+output/_backup_before_restyle/
+output/**/_preview/
+
+# ---------- 10. Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# ---------- 11. 编辑器 / IDE 本地配置 ----------
+.trae/
+.workbuddy/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ---------- 12. 系统与临时文件 ----------
+Thumbs.db
+Desktop.ini
+.DS_Store
+~$*
+*.tmp

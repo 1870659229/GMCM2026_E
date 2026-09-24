@@ -1,0 +1,45 @@
+{
+  "n_boot": 2000,
+  "seed": 42,
+  "ref": "base",
+  "n_valid": 728,
+  "caveat": "仅覆盖验证集抽样不确定性，未覆盖种子抽样不确定性",
+  "rows": [
+    {
+      "variant": "selfmm",
+      "n_seeds": 6,
+      "acc_delta": 0.0247,
+      "acc_ci_low": 0.0082,
+      "acc_ci_high": 0.0426,
+      "acc_p_gt0": 0.996,
+      "corr_delta": 0.0007,
+      "corr_ci_low": -0.006,
+      "corr_ci_high": 0.0074,
+      "corr_p_gt0": 0.5815
+    },
+    {
+      "variant": "dlfr",
+      "n_seeds": 6,
+      "acc_delta": 0.0041,
+      "acc_ci_low": -0.0082,
+      "acc_ci_high": 0.0179,
+      "acc_p_gt0": 0.6875,
+      "corr_delta": -0.0026,
+      "corr_ci_low": -0.0063,
+      "corr_ci_high": 0.0012,
+      "corr_p_gt0": 0.092
+    },
+    {
+      "variant": "selfmm_dlfr",
+      "n_seeds": 6,
+      "acc_delta": 0.011,
+      "acc_ci_low": -0.0041,
+      "acc_ci_high": 0.0261,
+      "acc_p_gt0": 0.9115,
+      "corr_delta": -0.0003,
+      "corr_ci_low": -0.0085,
+      "corr_ci_high": 0.0078,
+      "corr_p_gt0": 0.4585
+    }
+  ]
+}

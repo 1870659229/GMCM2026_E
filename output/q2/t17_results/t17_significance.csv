@@ -1,0 +1,4 @@
+﻿variant,n_seeds,acc_delta,acc_ci_low,acc_ci_high,acc_p_gt0,corr_delta,corr_ci_low,corr_ci_high,corr_p_gt0
+selfmm,6,0.0247,0.0082,0.0426,0.996,0.0007,-0.006,0.0074,0.5815
+dlfr,6,0.0041,-0.0082,0.0179,0.6875,-0.0026,-0.0063,0.0012,0.092
+selfmm_dlfr,6,0.011,-0.0041,0.0261,0.9115,-0.0003,-0.0085,0.0078,0.4585

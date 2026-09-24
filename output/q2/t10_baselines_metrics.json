@@ -1,0 +1,170 @@
+{
+  "budget": "traditional_baselines",
+  "device": "cpu",
+  "feature_dim": 877,
+  "train": 3395,
+  "valid": 728,
+  "models": [
+    "rf",
+    "xgb",
+    "lgbm"
+  ],
+  "fit_seconds": {
+    "rf": 70.7,
+    "xgb": 38.6,
+    "lgbm": 20.4
+  },
+  "pooling": "masked_mean（掩码均值池化，丢弃时序动态）",
+  "trivial_baseline": {
+    "majority_class": "Positive",
+    "acc": 0.4642857142857143,
+    "mae_mean_pred": 0.7808470129966736
+  },
+  "metrics": [
+    {
+      "model": "rf",
+      "scenario": "complete",
+      "missing_frac": 0.0,
+      "modalities": "-",
+      "span": "random",
+      "acc": 0.5590659340659341,
+      "f1_macro": 0.4309508386544399,
+      "f1_weighted": 0.48625659940683214,
+      "mae": 0.6353044509887695,
+      "pearson": 0.5939943890579595
+    },
+    {
+      "model": "rf",
+      "scenario": "text_30_mid",
+      "missing_frac": 0.3,
+      "modalities": "text",
+      "span": "mid",
+      "acc": 0.5563186813186813,
+      "f1_macro": 0.4258562291121653,
+      "f1_weighted": 0.482071201132422,
+      "mae": 0.6372458338737488,
+      "pearson": 0.594528615877825
+    },
+    {
+      "model": "rf",
+      "scenario": "audio_30_mid",
+      "missing_frac": 0.3,
+      "modalities": "audio",
+      "span": "mid",
+      "acc": 0.5590659340659341,
+      "f1_macro": 0.4309508386544399,
+      "f1_weighted": 0.48625659940683214,
+      "mae": 0.6353434324264526,
+      "pearson": 0.5940299442368457
+    },
+    {
+      "model": "rf",
+      "scenario": "vision_30_mid",
+      "missing_frac": 0.3,
+      "modalities": "vision",
+      "span": "mid",
+      "acc": 0.5604395604395604,
+      "f1_macro": 0.4326402254609021,
+      "f1_weighted": 0.4878273857617674,
+      "mae": 0.6358737945556641,
+      "pearson": 0.5929408041082436
+    },
+    {
+      "model": "xgb",
+      "scenario": "complete",
+      "missing_frac": 0.0,
+      "modalities": "-",
+      "span": "random",
+      "acc": 0.6112637362637363,
+      "f1_macro": 0.5420364388922412,
+      "f1_weighted": 0.5789794620735826,
+      "mae": 0.6193953156471252,
+      "pearson": 0.6103894037004796
+    },
+    {
+      "model": "xgb",
+      "scenario": "text_30_mid",
+      "missing_frac": 0.3,
+      "modalities": "text",
+      "span": "mid",
+      "acc": 0.6071428571428571,
+      "f1_macro": 0.5374655761487981,
+      "f1_weighted": 0.5747904650494046,
+      "mae": 0.6191952228546143,
+      "pearson": 0.6108667465789202
+    },
+    {
+      "model": "xgb",
+      "scenario": "audio_30_mid",
+      "missing_frac": 0.3,
+      "modalities": "audio",
+      "span": "mid",
+      "acc": 0.6098901098901099,
+      "f1_macro": 0.5409360164930307,
+      "f1_weighted": 0.5777667123181861,
+      "mae": 0.6195871829986572,
+      "pearson": 0.6083751420267618
+    },
+    {
+      "model": "xgb",
+      "scenario": "vision_30_mid",
+      "missing_frac": 0.3,
+      "modalities": "vision",
+      "span": "mid",
+      "acc": 0.6153846153846154,
+      "f1_macro": 0.5475878581072424,
+      "f1_weighted": 0.5837725934380025,
+      "mae": 0.6206220984458923,
+      "pearson": 0.6076240802079512
+    },
+    {
+      "model": "lgbm",
+      "scenario": "complete",
+      "missing_frac": 0.0,
+      "modalities": "-",
+      "span": "random",
+      "acc": 0.5975274725274725,
+      "f1_macro": 0.5340493171874202,
+      "f1_weighted": 0.5696895197415792,
+      "mae": 0.6117333769798279,
+      "pearson": 0.6145830016150291
+    },
+    {
+      "model": "lgbm",
+      "scenario": "text_30_mid",
+      "missing_frac": 0.3,
+      "modalities": "text",
+      "span": "mid",
+      "acc": 0.5975274725274725,
+      "f1_macro": 0.5300486452538037,
+      "f1_weighted": 0.5673082474144624,
+      "mae": 0.6146938800811768,
+      "pearson": 0.6186384686205665
+    },
+    {
+      "model": "lgbm",
+      "scenario": "audio_30_mid",
+      "missing_frac": 0.3,
+      "modalities": "audio",
+      "span": "mid",
+      "acc": 0.5989010989010989,
+      "f1_macro": 0.5352036727942003,
+      "f1_weighted": 0.5707743420145375,
+      "mae": 0.6116965413093567,
+      "pearson": 0.6131279434124144
+    },
+    {
+      "model": "lgbm",
+      "scenario": "vision_30_mid",
+      "missing_frac": 0.3,
+      "modalities": "vision",
+      "span": "mid",
+      "acc": 0.5975274725274725,
+      "f1_macro": 0.5346387356328002,
+      "f1_weighted": 0.5703504455567381,
+      "mae": 0.6101316809654236,
+      "pearson": 0.6162362451283551
+    }
+  ],
+  "total_seconds": 134.1
+}

@@ -1,0 +1,233 @@
+{
+  "members": [
+    "t17_base",
+    "t17_selfmm",
+    "t17_dlfr",
+    "t17_selfmm_dlfr",
+    "main",
+    "t7",
+    "t8"
+  ],
+  "n_valid": 728,
+  "prior_tau": 0.25,
+  "train_prior": [
+    0.2848,
+    0.2233,
+    0.4919
+  ],
+  "records": [
+    {
+      "combo": "t17_base",
+      "kind": "single",
+      "weights": "t17_base",
+      "argmax_acc": 0.6401,
+      "argmax_f1_macro": 0.5932,
+      "argmax_f1_weighted": 0.6253,
+      "argmax_mae": 0.5725,
+      "argmax_pearson": 0.6921,
+      "prior_acc": 0.6374,
+      "prior_f1_macro": 0.6014,
+      "prior_f1_weighted": 0.6306,
+      "prior_mae": 0.5725,
+      "prior_pearson": 0.6921
+    },
+    {
+      "combo": "t17_selfmm",
+      "kind": "single",
+      "weights": "t17_selfmm",
+      "argmax_acc": 0.6511,
+      "argmax_f1_macro": 0.6079,
+      "argmax_f1_weighted": 0.6384,
+      "argmax_mae": 0.5685,
+      "argmax_pearson": 0.6934,
+      "prior_acc": 0.6525,
+      "prior_f1_macro": 0.6203,
+      "prior_f1_weighted": 0.6473,
+      "prior_mae": 0.5685,
+      "prior_pearson": 0.6934
+    },
+    {
+      "combo": "t17_dlfr",
+      "kind": "single",
+      "weights": "t17_dlfr",
+      "argmax_acc": 0.6415,
+      "argmax_f1_macro": 0.5973,
+      "argmax_f1_weighted": 0.6288,
+      "argmax_mae": 0.5745,
+      "argmax_pearson": 0.6907,
+      "prior_acc": 0.6305,
+      "prior_f1_macro": 0.598,
+      "prior_f1_weighted": 0.6257,
+      "prior_mae": 0.5745,
+      "prior_pearson": 0.6907
+    },
+    {
+      "combo": "t17_selfmm_dlfr",
+      "kind": "single",
+      "weights": "t17_selfmm_dlfr",
+      "argmax_acc": 0.6484,
+      "argmax_f1_macro": 0.6087,
+      "argmax_f1_weighted": 0.6366,
+      "argmax_mae": 0.5773,
+      "argmax_pearson": 0.6929,
+      "prior_acc": 0.6415,
+      "prior_f1_macro": 0.6091,
+      "prior_f1_weighted": 0.6354,
+      "prior_mae": 0.5773,
+      "prior_pearson": 0.6929
+    },
+    {
+      "combo": "main",
+      "kind": "single",
+      "weights": "main",
+      "argmax_acc": 0.6484,
+      "argmax_f1_macro": 0.6254,
+      "argmax_f1_weighted": 0.6475,
+      "argmax_mae": 0.596,
+      "argmax_pearson": 0.6465,
+      "prior_acc": 0.6484,
+      "prior_f1_macro": 0.6311,
+      "prior_f1_weighted": 0.6517,
+      "prior_mae": 0.596,
+      "prior_pearson": 0.6465
+    },
+    {
+      "combo": "t7",
+      "kind": "single",
+      "weights": "t7",
+      "argmax_acc": 0.647,
+      "argmax_f1_macro": 0.607,
+      "argmax_f1_weighted": 0.6356,
+      "argmax_mae": 0.5628,
+      "argmax_pearson": 0.6899,
+      "prior_acc": 0.6346,
+      "prior_f1_macro": 0.6086,
+      "prior_f1_weighted": 0.633,
+      "prior_mae": 0.5628,
+      "prior_pearson": 0.6899
+    },
+    {
+      "combo": "t8",
+      "kind": "single",
+      "weights": "t8",
+      "argmax_acc": 0.6401,
+      "argmax_f1_macro": 0.6233,
+      "argmax_f1_weighted": 0.6415,
+      "argmax_mae": 0.5669,
+      "argmax_pearson": 0.6861,
+      "prior_acc": 0.6346,
+      "prior_f1_macro": 0.6252,
+      "prior_f1_weighted": 0.6406,
+      "prior_mae": 0.5669,
+      "prior_pearson": 0.6861
+    },
+    {
+      "combo": "equal_all",
+      "kind": "ensemble",
+      "weights": "t17_base:1+t17_selfmm:1+t17_dlfr:1+t17_selfmm_dlfr:1+main:1+t7:1+t8:1",
+      "argmax_acc": 0.6387,
+      "argmax_f1_macro": 0.5976,
+      "argmax_f1_weighted": 0.6278,
+      "argmax_mae": 0.5571,
+      "argmax_pearson": 0.699,
+      "prior_acc": 0.6429,
+      "prior_f1_macro": 0.611,
+      "prior_f1_weighted": 0.6384,
+      "prior_mae": 0.5571,
+      "prior_pearson": 0.699
+    },
+    {
+      "combo": "t14_three",
+      "kind": "ensemble",
+      "weights": "main:1+t7:1+t8:1",
+      "argmax_acc": 0.6511,
+      "argmax_f1_macro": 0.6192,
+      "argmax_f1_weighted": 0.6463,
+      "argmax_mae": 0.553,
+      "argmax_pearson": 0.6972,
+      "prior_acc": 0.6401,
+      "prior_f1_macro": 0.6193,
+      "prior_f1_weighted": 0.6422,
+      "prior_mae": 0.553,
+      "prior_pearson": 0.6972
+    },
+    {
+      "combo": "t14_plus_selfmm",
+      "kind": "ensemble",
+      "weights": "main:1+t7:1+t8:1+t17_selfmm:1",
+      "argmax_acc": 0.647,
+      "argmax_f1_macro": 0.6094,
+      "argmax_f1_weighted": 0.6386,
+      "argmax_mae": 0.5523,
+      "argmax_pearson": 0.6997,
+      "prior_acc": 0.647,
+      "prior_f1_macro": 0.6208,
+      "prior_f1_weighted": 0.6461,
+      "prior_mae": 0.5523,
+      "prior_pearson": 0.6997
+    },
+    {
+      "combo": "t14_plus_t17all",
+      "kind": "ensemble",
+      "weights": "t17_base:0.5+t17_selfmm:0.5+t17_dlfr:0.5+t17_selfmm_dlfr:0.5+main:1+t7:1+t8:1",
+      "argmax_acc": 0.647,
+      "argmax_f1_macro": 0.6091,
+      "argmax_f1_weighted": 0.6376,
+      "argmax_mae": 0.554,
+      "argmax_pearson": 0.6997,
+      "prior_acc": 0.6497,
+      "prior_f1_macro": 0.6215,
+      "prior_f1_weighted": 0.6473,
+      "prior_mae": 0.554,
+      "prior_pearson": 0.6997
+    },
+    {
+      "combo": "grid_ref_acc",
+      "kind": "grid_ref",
+      "weights": "t17_base:0+t17_selfmm:0+t17_dlfr:0+t17_selfmm_dlfr:0+main:0.5+t7:0+t8:0.5",
+      "argmax_acc": 0.6593,
+      "argmax_f1_macro": 0.6357,
+      "argmax_f1_weighted": 0.659,
+      "argmax_mae": 0.5604,
+      "argmax_pearson": 0.6864,
+      "prior_acc": 0.647,
+      "prior_f1_macro": 0.6321,
+      "prior_f1_weighted": 0.6516,
+      "prior_mae": 0.5604,
+      "prior_pearson": 0.6864
+    }
+  ],
+  "recommended": {
+    "combo": "t14_plus_selfmm",
+    "weights": {
+      "main": 1.0,
+      "t7": 1.0,
+      "t8": 1.0,
+      "t17_selfmm": 1.0
+    },
+    "metrics": {
+      "argmax": {
+        "acc": 0.647,
+        "f1_macro": 0.6094,
+        "f1_weighted": 0.6386,
+        "mae": 0.5523,
+        "pearson": 0.6997
+      },
+      "prior_adjusted": {
+        "acc": 0.647,
+        "f1_macro": 0.6208,
+        "f1_weighted": 0.6461,
+        "mae": 0.5523,
+        "pearson": 0.6997
+      }
+    },
+    "selection_note": "在 4 个预先指定的等权组合中选优（非网格搜索）"
+  },
+  "note": "推荐主结果 = t14_plus_selfmm（等权，成员见 recommended.weights，不使用验证集调参）；equal_all / t14_three / t14_plus_t17all 为等权对照，grid_ref 仅作上界参考、不作主结果",
+  "a3_pred_distribution": {
+    "Positive": 17,
+    "Neutral": 9,
+    "Negative": 4
+  },
+  "total_seconds": 49.5
+}

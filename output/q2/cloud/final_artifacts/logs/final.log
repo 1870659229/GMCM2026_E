@@ -1,0 +1,26 @@
+==== [1] 最终全量（默认配置）====
+2026-09-24 14:06:31,518 [INFO] 参数量: 总 110.8M（其中 BERT 文本塔 109.5M，其余 MAT 主干 1.4M）
+2026-09-24 14:06:45,834 [INFO] epoch 1/10 loss=1.2845 | valid acc=0.6085 宏F1=0.4588 加权F1=0.5191 mae=0.6461 pearson=0.6045 | 13.3s
+2026-09-24 14:06:59,009 [INFO] epoch 2/10 loss=1.0150 | valid acc=0.6236 宏F1=0.5147 加权F1=0.5633 mae=0.5693 pearson=0.6844 | 12.7s
+2026-09-24 14:07:11,808 [INFO] epoch 3/10 loss=0.8281 | valid acc=0.6401 宏F1=0.6233 加权F1=0.6415 mae=0.5668 pearson=0.6862 | 12.3s
+2026-09-24 14:07:24,134 [INFO] epoch 4/10 loss=0.6858 | valid acc=0.6332 宏F1=0.5981 加权F1=0.6273 mae=0.5777 pearson=0.6823 | 11.8s
+2026-09-24 14:07:36,292 [INFO] epoch 5/10 loss=0.5812 | valid acc=0.6305 宏F1=0.6032 加权F1=0.6302 mae=0.5744 pearson=0.6832 | 12.2s
+2026-09-24 14:07:48,398 [INFO] epoch 6/10 loss=0.4849 | valid acc=0.6126 宏F1=0.6054 加权F1=0.6240 mae=0.5732 pearson=0.6765 | 12.1s
+2026-09-24 14:07:49,461 [INFO] 最优权重 → /root/gmcm/output/q2/mat_mm_ft.pt（第 3 轮，acc=0.6401）
+2026-09-24 14:07:56,729 [INFO] 消融矩阵 32 组 → /root/gmcm/output/q2/tables/t8_finetune_mm_ablation.csv
+2026-09-24 14:07:56,783 [INFO] 附件3 推理完成: {'Positive': 17, 'Neutral': 8, 'Negative': 5}
+2026-09-24 14:07:56,783 [INFO] 全部完成，总耗时 87.2s；指标 → /root/gmcm/output/q2/t8_finetune_mm_metrics.json
+
+==== [2] 多种子稳定性（seed 43 / 44；seed 42 即上一步）====
+-- seed 43 --
+2026-09-24 14:09:31,556 [INFO] 最优权重 → /root/gmcm/output/seeds/43/mat_mm_ft.pt（第 4 轮，acc=0.6415）
+-- seed 44 --
+2026-09-24 14:10:38,645 [INFO] 最优权重 → /root/gmcm/output/seeds/44/mat_mm_ft.pt（第 2 轮，acc=0.6346）
+
+==== 种子汇总 ====
+seed 42  acc=0.6401 f1m=0.6233 f1w=0.6415 mae=0.5668 corr=0.6862 (epoch 3)
+seed 43  acc=0.6415 f1m=0.5961 f1w=0.6275 mae=0.6064 corr=0.6744 (epoch 4)
+seed 44  acc=0.6346 f1m=0.5462 f1w=0.5893 mae=0.5930 corr=0.6654 (epoch 2)
+------------------------------------------------------------------
+n=3 均值±标准差: acc=0.6387±0.0030 f1m=0.5885±0.0319 mae=0.5888±0.0165 corr=0.6753±0.0085
+==== 结束 ====

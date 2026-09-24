@@ -1,0 +1,114 @@
+PyTorch/NumPy 可用性检查
+torch = 2.12.0+cpu, numpy = 2.4.4
+
+===== 附件2 aligned_50.pkl =====
+a2: dict(3 keys)
+  train: dict(8 keys)
+    raw_text: ndarray shape=(3395,) dtype=<U1662
+    audio: ndarray shape=(3395, 50, 74) dtype=float64 min=-47.73 max=500 mean=1.054 row0_nonzero=2688/3700
+    vision: ndarray shape=(3395, 50, 35) dtype=float64 min=-37.75 max=29.03 mean=-0.3839 row0_nonzero=1365/1750
+    id: list(len=3395)
+      [0]: str = '-3g5yACwYnA$_$4'
+    text_bert: ndarray shape=(3395, 3, 50) dtype=int64 min=0 max=2.982e+04 mean=536.7 row0_nonzero=82/150
+    classification_labels: ndarray shape=(3395,) dtype=float64 min=0 max=2 mean=1.207
+    regression_labels: ndarray shape=(3395,) dtype=float64 min=-3 max=3 mean=0.1658
+    text: ndarray shape=(3395, 50, 768) dtype=float32 min=-9.978 max=4.965 mean=-0.01017 row0_nonzero=38400/38400
+  valid: dict(8 keys)
+    raw_text: ndarray shape=(728,) dtype=<U1570
+    audio: ndarray shape=(728, 50, 74) dtype=float64 min=-44.92 max=499 mean=1.08 row0_nonzero=1746/3700
+    vision: ndarray shape=(728, 50, 35) dtype=float64 min=-30.58 max=26.22 mean=-0.3808 row0_nonzero=910/1750
+    id: list(len=728)
+      [0]: str = '-UacrmKiTn4$_$7'
+    text_bert: ndarray shape=(728, 3, 50) dtype=int64 min=0 max=2.959e+04 mean=558.9 row0_nonzero=56/150
+    classification_labels: ndarray shape=(728,) dtype=float64 min=0 max=2 mean=1.181
+    regression_labels: ndarray shape=(728,) dtype=float64 min=-3 max=3 mean=0.1609
+    text: ndarray shape=(728, 50, 768) dtype=float32 min=-9.846 max=4.627 mean=-0.01021 row0_nonzero=38400/38400
+  test: dict(8 keys)
+    raw_text: ndarray shape=(727,) dtype=<U1479
+    audio: ndarray shape=(727, 50, 74) dtype=float64 min=-50.87 max=500 mean=1.08 row0_nonzero=3071/3700
+    vision: ndarray shape=(727, 50, 35) dtype=float64 min=-29.19 max=27.9 mean=-0.3753 row0_nonzero=1680/1750
+    id: list(len=727)
+      [0]: str = '-AUZQgSxyPQ$_$2'
+    text_bert: ndarray shape=(727, 3, 50) dtype=int64 min=0 max=2.948e+04 mean=544.1 row0_nonzero=100/150
+    classification_labels: ndarray shape=(727,) dtype=float64 min=0 max=2 mean=1.213
+    regression_labels: ndarray shape=(727,) dtype=float64 min=-3 max=3 mean=0.1412
+    text: ndarray shape=(727, 50, 768) dtype=float32 min=-9.853 max=5.554 mean=-0.01021 row0_nonzero=38400/38400
+
+===== 附件2 unaligned_50.pkl =====
+a2u: dict(3 keys)
+  train: dict(10 keys)
+    raw_text: ndarray shape=(3395,) dtype=<U1662
+    audio: ndarray shape=(3395, 500, 74) dtype=float64 min=-53.72 max=500 mean=0.6909 row0_nonzero=20248/37000
+    vision: ndarray shape=(3395, 500, 35) dtype=float64 min=-37.75 max=31.25 mean=-0.1888 row0_nonzero=7735/17500
+    id: list(len=3395)
+      [0]: str = '-3g5yACwYnA$_$4'
+    text_bert: ndarray shape=(3395, 3, 50) dtype=int64 min=0 max=2.982e+04 mean=536.7 row0_nonzero=82/150
+    classification_labels: ndarray shape=(3395,) dtype=float64 min=0 max=2 mean=1.207
+    regression_labels: ndarray shape=(3395,) dtype=float64 min=-3 max=3 mean=0.1658
+    text: ndarray shape=(3395, 50, 768) dtype=float32 min=-9.978 max=4.965 mean=-0.01017 row0_nonzero=38400/38400
+    audio_lengths: list(len=3395)
+      [0]: int = 295
+    vision_lengths: list(len=3395)
+      [0]: int = 221
+  valid: dict(10 keys)
+    raw_text: ndarray shape=(728,) dtype=<U1570
+    audio: ndarray shape=(728, 500, 74) dtype=float64 min=-50.76 max=500 mean=0.7173 row0_nonzero=13968/37000
+    vision: ndarray shape=(728, 500, 35) dtype=float64 min=-35.59 max=28.73 mean=-0.1908 row0_nonzero=5530/17500
+    id: list(len=728)
+      [0]: str = '-UacrmKiTn4$_$7'
+    text_bert: ndarray shape=(728, 3, 50) dtype=int64 min=0 max=2.959e+04 mean=558.9 row0_nonzero=56/150
+    classification_labels: ndarray shape=(728,) dtype=float64 min=0 max=2 mean=1.181
+    regression_labels: ndarray shape=(728,) dtype=float64 min=-3 max=3 mean=0.1609
+    text: ndarray shape=(728, 50, 768) dtype=float32 min=-9.846 max=4.627 mean=-0.01021 row0_nonzero=38400/38400
+    audio_lengths: list(len=728)
+      [0]: int = 210
+    vision_lengths: list(len=728)
+      [0]: int = 158
+  test: dict(10 keys)
+    raw_text: ndarray shape=(727,) dtype=<U1479
+    audio: ndarray shape=(727, 500, 74) dtype=float64 min=-50.87 max=500 mean=0.7324 row0_nonzero=28902/37000
+    vision: ndarray shape=(727, 500, 35) dtype=float64 min=-35.43 max=28.58 mean=-0.1926 row0_nonzero=11760/17500
+    id: list(len=727)
+      [0]: str = '-AUZQgSxyPQ$_$2'
+    text_bert: ndarray shape=(727, 3, 50) dtype=int64 min=0 max=2.948e+04 mean=544.1 row0_nonzero=100/150
+    classification_labels: ndarray shape=(727,) dtype=float64 min=0 max=2 mean=1.213
+    regression_labels: ndarray shape=(727,) dtype=float64 min=-3 max=3 mean=0.1412
+    text: ndarray shape=(727, 50, 768) dtype=float32 min=-9.853 max=5.554 mean=-0.01021 row0_nonzero=38400/38400
+    audio_lengths: list(len=727)
+      [0]: int = 448
+    vision_lengths: list(len=727)
+      [0]: int = 336
+
+===== 附件3 对齐版 01 =====
+a3_01: dict(1 keys)
+  test: dict(3 keys)
+    text_bert: ndarray shape=(1, 3, 50) dtype=float32 min=0 max=3340 mean=92.88
+    vision: ndarray shape=(1, 50, 35) dtype=float32 min=-7.565 max=1.879 mean=-0.1453
+    audio: ndarray shape=(1, 50, 74) dtype=float32 min=-8.658 max=181 mean=0.2306
+
+===== 附件3 未对齐版 01 =====
+a3u_01: dict(1 keys)
+  test: dict(3 keys)
+    raw_text: ndarray shape=(1,) dtype=<U1479
+    vision: ndarray shape=(1, 500, 35) dtype=float64 min=-7.565 max=2.697 mean=-0.08575
+    audio: ndarray shape=(1, 500, 74) dtype=float64 min=-14.08 max=199 mean=0.1801
+
+===== 附件4 对齐版 01 =====
+a4_01: dict(6 keys)
+  raw_text: str = 'Replacing these wear components when replacing the timing...'
+  audio: ndarray shape=(50, 74) dtype=float64 min=-11.08 max=359.5 mean=1.232 row0_nonzero=0/74
+  vision: ndarray shape=(50, 35) dtype=float64 min=-10.02 max=3.403 mean=-0.4686 row0_nonzero=0/35
+  id: str = '01'
+  text: ndarray shape=(50, 768) dtype=float32 min=-8.06 max=4.044 mean=-0.009368 row0_nonzero=768/768
+  text_bert: ndarray shape=(3, 50) dtype=int64 min=0 max=1.272e+04 mean=722 row0_nonzero=24/50
+
+===== 附件4 未对齐版 01 =====
+a4u_01: dict(8 keys)
+  raw_text: str = 'Replacing these wear components when replacing the timing...'
+  audio: ndarray shape=(500, 74) dtype=float64 min=-26.59 max=362 mean=1.05 row0_nonzero=66/74
+  vision: ndarray shape=(500, 35) dtype=float64 min=-16.05 max=13.21 mean=-0.2612 row0_nonzero=35/35
+  id: str = '01'
+  text: ndarray shape=(50, 768) dtype=float32 min=-8.06 max=4.044 mean=-0.009368 row0_nonzero=768/768
+  text_bert: ndarray shape=(3, 50) dtype=int64 min=0 max=1.272e+04 mean=722 row0_nonzero=24/50
+  audio_lengths: int = 179
+  vision_lengths: int = 135

@@ -1,0 +1,10 @@
+[附件4 对齐版] 样本数 n=20
+[字段] {"id": "<str>", "raw_text": "<str>", "text_bert": [3, 50], "text": [50, 768], "audio": [50, 74], "vision": [50, 35]}
+[样例] id=01  raw_text='Replacing these wear components when replacing the timing belt is essential to ensuring the new belt performs to its mil'
+[掩码有效位置] text=n/a
+[text_bert] shape=(3, 50) 非零 token 数=24
+[有效位置] text mean=30.2 audio mean=28.2 vision mean=26.7
+[附件4 视频] 目录=videos  文件数=20
+[视频匹配] 20/20 条找到对应 mp4，ffmpeg 探测成功 20 条
+[时长] min=3.110s median=8.840s max=21.350s
+[fps] 取值=[30.0]

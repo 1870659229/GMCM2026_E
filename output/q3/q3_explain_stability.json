@@ -1,0 +1,220 @@
+{
+  "seeds": [
+    "seed42",
+    "seed43",
+    "seed44"
+  ],
+  "n_samples": 20,
+  "topk": 5,
+  "random_baseline": {
+    "kendall_tau_mean": 0.0,
+    "kendall_tau_95ci_halfwidth": 0.24,
+    "topk_overlap_mean_rate": 0.1,
+    "note": "top5 重合率随机期望 = k/n = 5/50 = 0.1；0.5 是期望重合个数"
+  },
+  "per_pair": [
+    {
+      "pair": "seed42-seed43",
+      "modality": "text",
+      "metric": "kendall_tau",
+      "mean": 0.2878,
+      "sd": 0.1116,
+      "n": 20
+    },
+    {
+      "pair": "seed42-seed43",
+      "modality": "text",
+      "metric": "top5_overlap",
+      "mean": 0.48,
+      "sd": 0.2135,
+      "n": 20
+    },
+    {
+      "pair": "seed42-seed43",
+      "modality": "audio",
+      "metric": "kendall_tau",
+      "mean": 0.17,
+      "sd": 0.3306,
+      "n": 20
+    },
+    {
+      "pair": "seed42-seed43",
+      "modality": "audio",
+      "metric": "top5_overlap",
+      "mean": 0.39,
+      "sd": 0.2644,
+      "n": 20
+    },
+    {
+      "pair": "seed42-seed43",
+      "modality": "vision",
+      "metric": "kendall_tau",
+      "mean": 0.3854,
+      "sd": 0.2635,
+      "n": 20
+    },
+    {
+      "pair": "seed42-seed43",
+      "modality": "vision",
+      "metric": "top5_overlap",
+      "mean": 0.36,
+      "sd": 0.2728,
+      "n": 20
+    },
+    {
+      "pair": "seed42-seed43",
+      "modality": "modality_level",
+      "metric": "argmax_agree",
+      "mean": 1.0,
+      "sd": NaN,
+      "n": 20
+    },
+    {
+      "pair": "seed42-seed43",
+      "modality": "modality_level",
+      "metric": "weight_text_pearson",
+      "mean": 0.9571,
+      "sd": NaN,
+      "n": 20
+    },
+    {
+      "pair": "seed42-seed44",
+      "modality": "text",
+      "metric": "kendall_tau",
+      "mean": 0.2921,
+      "sd": 0.1521,
+      "n": 20
+    },
+    {
+      "pair": "seed42-seed44",
+      "modality": "text",
+      "metric": "top5_overlap",
+      "mean": 0.49,
+      "sd": 0.1947,
+      "n": 20
+    },
+    {
+      "pair": "seed42-seed44",
+      "modality": "audio",
+      "metric": "kendall_tau",
+      "mean": 0.3173,
+      "sd": 0.4735,
+      "n": 20
+    },
+    {
+      "pair": "seed42-seed44",
+      "modality": "audio",
+      "metric": "top5_overlap",
+      "mean": 0.51,
+      "sd": 0.3192,
+      "n": 20
+    },
+    {
+      "pair": "seed42-seed44",
+      "modality": "vision",
+      "metric": "kendall_tau",
+      "mean": 0.4572,
+      "sd": 0.1861,
+      "n": 20
+    },
+    {
+      "pair": "seed42-seed44",
+      "modality": "vision",
+      "metric": "top5_overlap",
+      "mean": 0.57,
+      "sd": 0.2848,
+      "n": 20
+    },
+    {
+      "pair": "seed42-seed44",
+      "modality": "modality_level",
+      "metric": "argmax_agree",
+      "mean": 1.0,
+      "sd": NaN,
+      "n": 20
+    },
+    {
+      "pair": "seed42-seed44",
+      "modality": "modality_level",
+      "metric": "weight_text_pearson",
+      "mean": 0.8641,
+      "sd": NaN,
+      "n": 20
+    },
+    {
+      "pair": "seed43-seed44",
+      "modality": "text",
+      "metric": "kendall_tau",
+      "mean": 0.3282,
+      "sd": 0.1467,
+      "n": 20
+    },
+    {
+      "pair": "seed43-seed44",
+      "modality": "text",
+      "metric": "top5_overlap",
+      "mean": 0.52,
+      "sd": 0.1939,
+      "n": 20
+    },
+    {
+      "pair": "seed43-seed44",
+      "modality": "audio",
+      "metric": "kendall_tau",
+      "mean": 0.4295,
+      "sd": 0.3536,
+      "n": 20
+    },
+    {
+      "pair": "seed43-seed44",
+      "modality": "audio",
+      "metric": "top5_overlap",
+      "mean": 0.5,
+      "sd": 0.2864,
+      "n": 20
+    },
+    {
+      "pair": "seed43-seed44",
+      "modality": "vision",
+      "metric": "kendall_tau",
+      "mean": 0.4063,
+      "sd": 0.3117,
+      "n": 20
+    },
+    {
+      "pair": "seed43-seed44",
+      "modality": "vision",
+      "metric": "top5_overlap",
+      "mean": 0.46,
+      "sd": 0.3231,
+      "n": 20
+    },
+    {
+      "pair": "seed43-seed44",
+      "modality": "modality_level",
+      "metric": "argmax_agree",
+      "mean": 1.0,
+      "sd": NaN,
+      "n": 20
+    },
+    {
+      "pair": "seed43-seed44",
+      "modality": "modality_level",
+      "metric": "weight_text_pearson",
+      "mean": 0.9158,
+      "sd": NaN,
+      "n": 20
+    }
+  ],
+  "aggregate": {
+    "audio/kendall_tau": 0.3056,
+    "audio/top5_overlap": 0.4667,
+    "modality_level/argmax_agree": 1.0,
+    "modality_level/weight_text_pearson": 0.9123,
+    "text/kendall_tau": 0.3027,
+    "text/top5_overlap": 0.4967,
+    "vision/kendall_tau": 0.4163,
+    "vision/top5_overlap": 0.4633
+  },
+  "note": "τ/top-k 重合率显著高于随机基线（τ 0±0.24、top5 重合率 0.1）即认为解释跨种子稳定"
+}

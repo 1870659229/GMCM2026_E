@@ -1,0 +1,173 @@
+{
+  "budget": "m3s_meta_sampling",
+  "device": "cuda",
+  "seed": 43,
+  "inner_lr": 0.001,
+  "inner_steps": 1,
+  "params": 1359242,
+  "injection_params": {
+    "n_seg_mean": 2.7666666666666666,
+    "seg_len_mean": 2.4674130986390335,
+    "extra_pos_mean": 6.826509572901326
+  },
+  "train": {
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.3202,
+        "valid_acc": 0.5563,
+        "valid_f1": 0.4126,
+        "valid_f1_weighted": 0.4725,
+        "valid_mae": 0.7007,
+        "valid_pearson": 0.5063,
+        "seconds": 3.7
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.1286,
+        "valid_acc": 0.5907,
+        "valid_f1": 0.4997,
+        "valid_f1_weighted": 0.5454,
+        "valid_mae": 0.6499,
+        "valid_pearson": 0.5966,
+        "seconds": 3.8
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.0602,
+        "valid_acc": 0.5234,
+        "valid_f1": 0.3475,
+        "valid_f1_weighted": 0.4154,
+        "valid_mae": 0.7511,
+        "valid_pearson": 0.5891,
+        "seconds": 4.0
+      },
+      {
+        "epoch": 4,
+        "train_loss": 1.0605,
+        "valid_acc": 0.5865,
+        "valid_f1": 0.5061,
+        "valid_f1_weighted": 0.5493,
+        "valid_mae": 0.6291,
+        "valid_pearson": 0.6366,
+        "seconds": 4.0
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.9593,
+        "valid_acc": 0.6154,
+        "valid_f1": 0.5348,
+        "valid_f1_weighted": 0.5763,
+        "valid_mae": 0.6325,
+        "valid_pearson": 0.66,
+        "seconds": 3.5
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.9069,
+        "valid_acc": 0.647,
+        "valid_f1": 0.6188,
+        "valid_f1_weighted": 0.6433,
+        "valid_mae": 0.6155,
+        "valid_pearson": 0.6432,
+        "seconds": 3.5
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.8826,
+        "valid_acc": 0.6277,
+        "valid_f1": 0.6023,
+        "valid_f1_weighted": 0.6252,
+        "valid_mae": 0.626,
+        "valid_pearson": 0.6501,
+        "seconds": 3.5
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.8671,
+        "valid_acc": 0.6126,
+        "valid_f1": 0.5614,
+        "valid_f1_weighted": 0.5953,
+        "valid_mae": 0.5995,
+        "valid_pearson": 0.6237,
+        "seconds": 3.4
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.8572,
+        "valid_acc": 0.6195,
+        "valid_f1": 0.596,
+        "valid_f1_weighted": 0.6183,
+        "valid_mae": 0.5956,
+        "valid_pearson": 0.6379,
+        "seconds": 3.4
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.8754,
+        "valid_acc": 0.6209,
+        "valid_f1": 0.5859,
+        "valid_f1_weighted": 0.6133,
+        "valid_mae": 0.6253,
+        "valid_pearson": 0.6175,
+        "seconds": 3.4
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.8045,
+        "valid_acc": 0.6332,
+        "valid_f1": 0.599,
+        "valid_f1_weighted": 0.6261,
+        "valid_mae": 0.6012,
+        "valid_pearson": 0.6471,
+        "seconds": 3.4
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.7845,
+        "valid_acc": 0.6113,
+        "valid_f1": 0.5666,
+        "valid_f1_weighted": 0.6002,
+        "valid_mae": 0.5858,
+        "valid_pearson": 0.6508,
+        "seconds": 3.4
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.7826,
+        "valid_acc": 0.6085,
+        "valid_f1": 0.5747,
+        "valid_f1_weighted": 0.6045,
+        "valid_mae": 0.6116,
+        "valid_pearson": 0.6325,
+        "seconds": 3.3
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.7537,
+        "valid_acc": 0.6277,
+        "valid_f1": 0.6052,
+        "valid_f1_weighted": 0.6304,
+        "valid_mae": 0.5879,
+        "valid_pearson": 0.6416,
+        "seconds": 3.3
+      }
+    ],
+    "best": {
+      "acc": 0.646978021978022,
+      "f1_macro": 0.6187535208306046,
+      "f1_weighted": 0.6433197924931661,
+      "mae": 0.6154925227165222,
+      "pearson": 0.643222327683855,
+      "epoch": 6
+    }
+  },
+  "ablation_n": 32,
+  "compare": [],
+  "trivial_baseline": {
+    "majority_class": "Positive",
+    "acc": 0.4642857142857143,
+    "mae_mean_pred": 0.7808470129966736
+  },
+  "total_seconds": 56.5
+}

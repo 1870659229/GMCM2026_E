@@ -1,0 +1,59 @@
+{
+  "variant": "selfmm",
+  "n_valid": 728,
+  "n_seeds": 6,
+  "train_prior": [
+    0.2848,
+    0.2233,
+    0.4919
+  ],
+  "baseline_argmax_acc": 0.6621,
+  "prior_adjust": [
+    {
+      "tau": 0.0,
+      "acc": 0.6621,
+      "f1_macro": 0.6165,
+      "f1_weighted": 0.6459,
+      "mae": 0.5766,
+      "pearson": 0.6939
+    },
+    {
+      "tau": 0.25,
+      "acc": 0.6607,
+      "f1_macro": 0.6265,
+      "f1_weighted": 0.6528,
+      "mae": 0.5766,
+      "pearson": 0.6939
+    },
+    {
+      "tau": 0.5,
+      "acc": 0.6525,
+      "f1_macro": 0.6271,
+      "f1_weighted": 0.6511,
+      "mae": 0.5766,
+      "pearson": 0.6939
+    },
+    {
+      "tau": 0.75,
+      "acc": 0.6346,
+      "f1_macro": 0.6156,
+      "f1_weighted": 0.6376,
+      "mae": 0.5766,
+      "pearson": 0.6939
+    },
+    {
+      "tau": 1.0,
+      "acc": 0.6223,
+      "f1_macro": 0.6106,
+      "f1_weighted": 0.6303,
+      "mae": 0.5766,
+      "pearson": 0.6939
+    }
+  ],
+  "best_by_macro_f1": {
+    "tau": 0.5,
+    "acc": 0.6525,
+    "f1_macro": 0.6271
+  },
+  "note": "τ 只按 macro-F1 选出以展示结构性收益；若按 Acc 选，结论可能不同——两者都要报"
+}

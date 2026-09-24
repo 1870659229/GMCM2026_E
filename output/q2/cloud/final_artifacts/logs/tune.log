@@ -1,0 +1,34 @@
+==== A_long10 : epochs=10 patience=3 lr_head=0.0003 lr_bert=0.00002 ====
+  2026-09-24 14:00:58,353 [INFO] epoch 1/10 loss=1.2295 | valid acc=0.5920 宏F1=0.4388 加权F1=0.4998 mae=0.6873 pearson=0.6213 | 13.4s
+  2026-09-24 14:01:11,651 [INFO] epoch 2/10 loss=0.9326 | valid acc=0.6099 宏F1=0.5217 加权F1=0.5668 mae=0.5605 pearson=0.6840 | 12.8s
+  2026-09-24 14:01:23,535 [INFO] epoch 3/10 loss=0.7804 | valid acc=0.6058 宏F1=0.6045 加权F1=0.6122 mae=0.5752 pearson=0.6668 | 11.4s
+  2026-09-24 14:01:34,251 [INFO] epoch 4/10 loss=0.6427 | valid acc=0.6277 宏F1=0.6007 加权F1=0.6274 mae=0.5863 pearson=0.6783 | 10.7s
+  2026-09-24 14:01:45,322 [INFO] epoch 5/10 loss=0.5391 | valid acc=0.6332 宏F1=0.6044 加权F1=0.6304 mae=0.5765 pearson=0.6912 | 10.7s
+  2026-09-24 14:01:56,261 [INFO] epoch 6/10 loss=0.4537 | valid acc=0.6058 宏F1=0.5988 加权F1=0.6178 mae=0.5515 pearson=0.6789 | 10.6s
+  2026-09-24 14:02:06,762 [INFO] epoch 7/10 loss=0.3949 | valid acc=0.6223 宏F1=0.5871 加权F1=0.6177 mae=0.5745 pearson=0.6764 | 10.5s
+  2026-09-24 14:02:17,286 [INFO] epoch 8/10 loss=0.3473 | valid acc=0.6250 宏F1=0.5964 加权F1=0.6245 mae=0.5686 pearson=0.6872 | 10.5s
+  -> best epoch=5 acc=0.6332 f1m=0.6044 f1w=0.6304 mae=0.5765 corr=0.6912
+==== B_head1e4 : epochs=10 patience=3 lr_head=0.0001 lr_bert=0.00002 ====
+  2026-09-24 14:02:35,184 [INFO] epoch 1/10 loss=1.2845 | valid acc=0.6085 宏F1=0.4588 加权F1=0.5191 mae=0.6461 pearson=0.6045 | 11.4s
+  2026-09-24 14:02:46,227 [INFO] epoch 2/10 loss=1.0150 | valid acc=0.6236 宏F1=0.5147 加权F1=0.5633 mae=0.5693 pearson=0.6844 | 10.6s
+  2026-09-24 14:02:57,274 [INFO] epoch 3/10 loss=0.8281 | valid acc=0.6401 宏F1=0.6233 加权F1=0.6415 mae=0.5668 pearson=0.6862 | 10.6s
+  2026-09-24 14:03:08,310 [INFO] epoch 4/10 loss=0.6858 | valid acc=0.6332 宏F1=0.5981 加权F1=0.6273 mae=0.5777 pearson=0.6823 | 10.6s
+  2026-09-24 14:03:19,110 [INFO] epoch 5/10 loss=0.5812 | valid acc=0.6305 宏F1=0.6032 加权F1=0.6302 mae=0.5744 pearson=0.6832 | 10.8s
+  2026-09-24 14:03:29,666 [INFO] epoch 6/10 loss=0.4849 | valid acc=0.6126 宏F1=0.6054 加权F1=0.6240 mae=0.5732 pearson=0.6765 | 10.6s
+  -> best epoch=3 acc=0.6401 f1m=0.6233 f1w=0.6415 mae=0.5668 corr=0.6862
+==== C_pat4 : epochs=12 patience=4 lr_head=0.0003 lr_bert=0.00002 ====
+  2026-09-24 14:03:48,353 [INFO] epoch 1/12 loss=1.2410 | valid acc=0.5962 宏F1=0.4439 加权F1=0.5046 mae=0.6696 pearson=0.6239 | 12.1s
+  2026-09-24 14:03:59,892 [INFO] epoch 2/12 loss=0.9539 | valid acc=0.6085 宏F1=0.5399 加权F1=0.5816 mae=0.5583 pearson=0.6789 | 11.1s
+  2026-09-24 14:04:11,068 [INFO] epoch 3/12 loss=0.7951 | valid acc=0.6126 宏F1=0.6110 加权F1=0.6230 mae=0.5700 pearson=0.6787 | 10.7s
+  2026-09-24 14:04:22,133 [INFO] epoch 4/12 loss=0.6485 | valid acc=0.6374 宏F1=0.6057 加权F1=0.6335 mae=0.6095 pearson=0.6741 | 10.6s
+  2026-09-24 14:04:33,242 [INFO] epoch 5/12 loss=0.5486 | valid acc=0.6374 宏F1=0.6100 加权F1=0.6362 mae=0.5987 pearson=0.6857 | 10.7s
+  2026-09-24 14:04:43,843 [INFO] epoch 6/12 loss=0.4378 | valid acc=0.5920 宏F1=0.5936 加权F1=0.6060 mae=0.5616 pearson=0.6728 | 10.6s
+  2026-09-24 14:04:54,350 [INFO] epoch 7/12 loss=0.3905 | valid acc=0.6291 宏F1=0.6027 加权F1=0.6297 mae=0.5665 pearson=0.6866 | 10.5s
+  2026-09-24 14:05:05,002 [INFO] epoch 8/12 loss=0.3287 | valid acc=0.6236 宏F1=0.5894 加权F1=0.6188 mae=0.5713 pearson=0.6930 | 10.7s
+  -> best epoch=4 acc=0.6374 f1m=0.6057 f1w=0.6335 mae=0.6095 corr=0.6741
+
+==== 汇总 ====
+A_long10     acc=0.6332 f1m=0.6044 f1w=0.6304 mae=0.5765 corr=0.6912 (epoch 5, 96.0)
+B_head1e4    acc=0.6401 f1m=0.6233 f1w=0.6415 mae=0.5668 corr=0.6862 (epoch 3, 69.5)
+C_pat4       acc=0.6374 f1m=0.6057 f1w=0.6335 mae=0.6095 corr=0.6741 (epoch 4, 92.3)
+==== 搜索结束 ====

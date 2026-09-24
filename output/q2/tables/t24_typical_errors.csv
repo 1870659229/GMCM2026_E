@@ -1,0 +1,11 @@
+﻿id,true_polarity,pred_polarity,confidence,true_score,text_valid_len,audio_avail,vision_avail
+x2lOwQaAn4g$_$4,Neutral,Positive,0.978,0.0,20,0.36,0.28
+f_ZJ7L14oYQ$_$21,Positive,Negative,0.97,2.0,24,0.44,0.44
+TYJzg5IJN8o$_$7,Neutral,Positive,0.9641,0.0,26,0.48,0.48
+32681$_$5,Positive,Negative,0.9616,0.333,41,0.78,0.78
+236021$_$3,Neutral,Negative,0.9588,0.0,9,0.14,0.14
+80855$_$17,Neutral,Negative,0.9538,0.0,32,0.6,0.32
+101787$_$13,Negative,Positive,0.9469,-1.667,21,0.38,0.38
+0utROiKxejc$_$4,Neutral,Negative,0.9419,0.0,35,0.66,0.66
+237009$_$9,Neutral,Negative,0.9386,0.0,14,0.24,0.24
+HmXXW45eZL4$_$4,Neutral,Negative,0.934,0.0,20,0.36,0.36

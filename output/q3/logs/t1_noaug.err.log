@@ -1,0 +1,23 @@
+2026-09-24 11:09:36,740 [INFO] 计算设备: cpu
+D:\py_project\GMCM2026_E\code\q2\t2_mat.py:49: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+2026-09-24 11:09:37,414 [INFO] MAT 参数量: 1.359M；miss_prob=0.00（无缺失增强）
+2026-09-24 11:09:58,555 [INFO] epoch 1/30 loss=1.1983 | valid acc=0.5989 f1=0.4525 mae=0.6428 pearson=0.6055 | 20.0s
+2026-09-24 11:10:13,915 [INFO] epoch 2/30 loss=1.0137 | valid acc=0.6044 f1=0.4820 mae=0.6103 pearson=0.6471 | 15.4s
+2026-09-24 11:10:30,979 [INFO] epoch 3/30 loss=0.9247 | valid acc=0.5934 f1=0.5038 mae=0.6054 pearson=0.6680 | 17.1s
+2026-09-24 11:10:50,054 [INFO] epoch 4/30 loss=0.8840 | valid acc=0.6277 f1=0.5969 mae=0.6115 pearson=0.6510 | 19.1s
+2026-09-24 11:11:06,490 [INFO] epoch 5/30 loss=0.8474 | valid acc=0.6360 f1=0.6091 mae=0.5824 pearson=0.6554 | 16.4s
+2026-09-24 11:11:23,022 [INFO] epoch 6/30 loss=0.8187 | valid acc=0.6291 f1=0.5939 mae=0.6936 pearson=0.6375 | 16.5s
+2026-09-24 11:11:40,070 [INFO] epoch 7/30 loss=0.7537 | valid acc=0.6374 f1=0.6103 mae=0.6455 pearson=0.6442 | 16.9s
+2026-09-24 11:12:00,874 [INFO] epoch 8/30 loss=0.7180 | valid acc=0.6209 f1=0.5908 mae=0.6291 pearson=0.6196 | 20.8s
+2026-09-24 11:12:19,097 [INFO] epoch 9/30 loss=0.6744 | valid acc=0.5920 f1=0.5859 mae=0.6025 pearson=0.6219 | 18.2s
+2026-09-24 11:12:37,184 [INFO] epoch 10/30 loss=0.6319 | valid acc=0.6332 f1=0.5822 mae=0.7246 pearson=0.6382 | 18.1s
+2026-09-24 11:12:56,071 [INFO] epoch 11/30 loss=0.6113 | valid acc=0.5948 f1=0.5876 mae=0.6338 pearson=0.6272 | 18.9s
+2026-09-24 11:13:14,982 [INFO] epoch 12/30 loss=0.5603 | valid acc=0.5962 f1=0.5716 mae=0.6816 pearson=0.6290 | 18.9s
+2026-09-24 11:13:33,772 [INFO] epoch 13/30 loss=0.5133 | valid acc=0.6016 f1=0.5905 mae=0.6887 pearson=0.6221 | 18.8s
+2026-09-24 11:13:50,910 [INFO] epoch 14/30 loss=0.4858 | valid acc=0.5714 f1=0.5611 mae=0.6697 pearson=0.5914 | 17.1s
+2026-09-24 11:14:08,803 [INFO] epoch 15/30 loss=0.4453 | valid acc=0.5920 f1=0.5691 mae=0.6365 pearson=0.6178 | 17.9s
+2026-09-24 11:14:08,804 [INFO] 早停：第 15 轮起连续 8 轮无提升（最优在第 7 轮）
+2026-09-24 11:14:08,820 [INFO] 最优轮=7 acc=0.6374 f1=0.6103 mae=0.6455 pearson=0.6442；总耗时 272.1s
+2026-09-24 11:14:08,821 [INFO] 权重 → d:\py_project\GMCM2026_E\output\q3\mat_q3_noaug.pt
+指标 → d:\py_project\GMCM2026_E\output\q3\q3_noaug_metrics.json

@@ -1,0 +1,11 @@
+== 待跑 30 个 run，并行 5 路 ==
+[FAIL] base_s46 rc=127（见 /root/gmcm/logs/t21_small_data_base_s46.log）
+/root/gmcm/t17_one_run.sh: line 37: 1: command not found
+[FAIL] base_s47 rc=127（见 /root/gmcm/logs/t21_small_data_base_s47.log）
+/root/gmcm/t17_one_run.sh: line 37: 1: command not found
+[FAIL] lora_s43 rc=127（见 /root/gmcm/logs/t21_small_data_lora_s43.log）
+/root/gmcm/t17_one_run.sh: line 37: 1: command not found
+[FAIL] lora_s42 rc=127（见 /root/gmcm/logs/t21_small_data_lora_s42.log）
+/root/gmcm/t17_one_run.sh: line 37: 1: command not found
+[FAIL] lora_s44 rc=127（见 /root/gmcm/logs/t21_small_data_lora_s44.log）
+/root/gmcm/t17_one_run.sh: line 37: 1: command not found

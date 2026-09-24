@@ -1,0 +1,17 @@
+﻿dimension,stratum,n,error_rate,mae
+abs_true_score,"|y|∈(0.0,0.5]",331,0.565,0.3903
+abs_true_score,"|y|∈(0.5,1.0]",118,0.3051,0.4877
+abs_true_score,"|y|∈(1.0,2.0]",205,0.1317,0.6381
+abs_true_score,"|y|∈(2.0,3.0]",74,0.0946,1.1422
+text_valid_len,Q1(-inf~19.00),232,0.3836,0.4714
+text_valid_len,Q2(19.00~29.00),245,0.3714,0.5892
+text_valid_len,Q3(29.00~inf),251,0.3068,0.591
+audio_avail_rate,Q1(-inf~0.34),233,0.382,0.4696
+audio_avail_rate,Q2(0.34~0.54),245,0.3714,0.5892
+audio_avail_rate,Q3(0.54~inf),250,0.308,0.5932
+vision_avail_rate,Q1(-inf~0.32),233,0.3648,0.5017
+vision_avail_rate,Q2(0.32~0.52),240,0.3917,0.5507
+vision_avail_rate,Q3(0.52~inf),255,0.3059,0.6
+true_class,Negative,206,0.3301,0.68
+true_class,Neutral,184,0.6304,0.3548
+true_class,Positive,338,0.216,0.582

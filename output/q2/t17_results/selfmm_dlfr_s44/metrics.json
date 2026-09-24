@@ -1,0 +1,104 @@
+{
+  "variant": "selfmm_dlfr",
+  "seed": 44,
+  "device": "cuda",
+  "uni_lambda": 0.3,
+  "recon_lambda": 0.2,
+  "sched": "linear",
+  "label_smooth": 0.0,
+  "epochs_max": 10,
+  "patience": 3,
+  "batch": 32,
+  "lr_bert": 2e-05,
+  "lr_head": 0.0001,
+  "data": {
+    "train": 3395,
+    "valid": 728
+  },
+  "injection_params": {
+    "n_seg_mean": 2.7666666666666666,
+    "seg_len_mean": 2.4674130986390335,
+    "extra_pos_mean": 6.826509572901326
+  },
+  "params_total": 111117699,
+  "train": {
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.8121,
+        "lr_bert": 2e-05,
+        "valid_acc": 0.6044,
+        "valid_f1_macro": 0.4577,
+        "valid_f1_weighted": 0.5166,
+        "valid_mae": 0.6847,
+        "valid_pearson": 0.5704,
+        "seconds": 31.0
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.5222,
+        "lr_bert": 1.778e-05,
+        "valid_acc": 0.6181,
+        "valid_f1_macro": 0.502,
+        "valid_f1_weighted": 0.5534,
+        "valid_mae": 0.5986,
+        "valid_pearson": 0.6612,
+        "seconds": 33.0
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.3803,
+        "lr_bert": 1.556e-05,
+        "valid_acc": 0.6401,
+        "valid_f1_macro": 0.5911,
+        "valid_f1_weighted": 0.6229,
+        "valid_mae": 0.5928,
+        "valid_pearson": 0.663,
+        "seconds": 31.4
+      },
+      {
+        "epoch": 4,
+        "train_loss": 1.2427,
+        "lr_bert": 1.333e-05,
+        "valid_acc": 0.6181,
+        "valid_f1_macro": 0.5832,
+        "valid_f1_weighted": 0.6113,
+        "valid_mae": 0.6037,
+        "valid_pearson": 0.6589,
+        "seconds": 29.0
+      },
+      {
+        "epoch": 5,
+        "train_loss": 1.1444,
+        "lr_bert": 1.111e-05,
+        "valid_acc": 0.614,
+        "valid_f1_macro": 0.6035,
+        "valid_f1_weighted": 0.6237,
+        "valid_mae": 0.5725,
+        "valid_pearson": 0.6591,
+        "seconds": 27.4
+      },
+      {
+        "epoch": 6,
+        "train_loss": 1.0574,
+        "lr_bert": 8.89e-06,
+        "valid_acc": 0.6113,
+        "valid_f1_macro": 0.57,
+        "valid_f1_weighted": 0.6029,
+        "valid_mae": 0.6045,
+        "valid_pearson": 0.6613,
+        "seconds": 24.7
+      }
+    ],
+    "best": {
+      "acc": 0.6401098901098901,
+      "f1_macro": 0.5910541330266743,
+      "f1_weighted": 0.6229279031214348,
+      "mae": 0.5927728414535522,
+      "pearson": 0.6630412220625184,
+      "epoch": 3
+    },
+    "total_seconds": 176.5
+  },
+  "total_seconds": 196.1
+}

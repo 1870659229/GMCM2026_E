@@ -1,0 +1,20 @@
+﻿python.exe : 2026-09-24 11:20:02,017 [INFO] ��֤������ 150 ����ȫ�� 728��
+所在位置 C:\Users\18706\AppData\Local\Temp\genie-ps-1790219996590-o4nsc9.ps1:954 字符: 30
++ ... GMCM2026_E; & "C:\Users\18706\AppData\Local\Programs\Python\Python313 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-09-24 11:2...0 ����ȫ�� 728��:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+D:\py_project\GMCM2026_E\code\q2\t2_mat.py:49: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is
+ False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+2026-09-24 11:20:11,523 [INFO] ���� 25/150
+2026-09-24 11:20:21,021 [INFO] ���� 50/150
+2026-09-24 11:20:30,942 [INFO] ���� 75/150
+2026-09-24 11:20:38,790 [INFO] ���� 100/150
+2026-09-24 11:20:47,016 [INFO] ���� 125/150
+2026-09-24 11:20:55,014 [INFO] ���� 150/150
+2026-09-24 11:20:55,034 [INFO] ��һ�Ŷ� ��|�ع�|���ݶ�֤��=0.2911 ���=0.1106 ���=0.0443 �ڱ�֤��(��һ��)=0.2276
+2026-09-24 11:20:55,034 [INFO] �ݶ�֤��ʤ���� vs ���=59.3%����ģ̬���� ��|�ع�|=0.5817
+2026-09-24 11:20:55,034 [INFO] ���ݴ�����غ���=0.068������ �� d:\py_project\GMCM2026_E\output\q3\q3_perturbation_summary.
+json

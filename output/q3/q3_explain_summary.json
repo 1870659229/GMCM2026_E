@@ -1,0 +1,33 @@
+{
+  "n": 20,
+  "pred_distribution": {
+    "Positive": 11,
+    "Negative": 6,
+    "Neutral": 3
+  },
+  "main_modality_distribution": {
+    "text": 20
+  },
+  "mean_weight": {
+    "text": 0.8280799999999999,
+    "audio": 0.030044999999999995,
+    "vision": 0.14189500000000002
+  },
+  "mean_gate": {
+    "text": 0.34199999999999997,
+    "audio": 0.33171000000000006,
+    "vision": 0.32628
+  },
+  "mean_contribution": {
+    "text": 0.8280799999999999,
+    "audio": 0.030044999999999995,
+    "vision": 0.14189500000000002
+  },
+  "mean_concentration": {
+    "text": 0.20583,
+    "audio": 0.05332000000000001,
+    "vision": 0.07152499999999999
+  },
+  "vision_fully_missing_n": 1,
+  "keyframes_saved": 57
+}

@@ -1,0 +1,28 @@
+{
+  "n_samples": 18,
+  "skipped_tokenizer_mismatch": 2,
+  "topk": 5,
+  "aggregation": "max-pooling over subword tokens per whitespace word",
+  "lexicon_old_tokenlevel": {
+    "n_samples": 20,
+    "pooled_overlap_all": 0.0714,
+    "content_word_overlap": 0.0676,
+    "mean_content_overlap": 0.0658,
+    "n_content_words": 74
+  },
+  "lexicon_new_wordlevel": {
+    "n_samples": 18,
+    "pooled_overlap_all": 0.0338,
+    "content_word_overlap": 0.0333,
+    "mean_content_overlap": 0.0441,
+    "n_content_words": 210
+  },
+  "lexicon_new_wordlevel_content_filtered": {
+    "n_samples": 18,
+    "pooled_overlap_all": 0.0682,
+    "content_word_overlap": 0.0465,
+    "mean_content_overlap": 0.05,
+    "n_content_words": 86
+  },
+  "improvement_content_word_overlap": -0.0211
+}

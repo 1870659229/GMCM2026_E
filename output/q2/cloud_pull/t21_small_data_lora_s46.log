@@ -1,0 +1,33 @@
+2026-09-24 19:33:00,935 [INFO] 设备=cuda 变体=lora 种子=46
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 29932.45it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /root/gmcm/models/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.decoder.weight             | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/usr/local/lib/python3.11/dist-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+2026-09-24 19:33:04,234 [INFO] LoRA 生效：替换 24 个线性层（r=8, alpha=16）
+2026-09-24 19:33:04,236 [INFO] 可训参数 1.65M / 总参数 111.14M
+2026-09-24 19:33:29,801 [INFO] epoch 1/10 loss=1.3178 acc=0.5577 宏F1=0.4057 加权F1=0.4691 mae=0.7020 corr=0.5144 | 16.1s
+2026-09-24 19:33:47,762 [INFO] epoch 2/10 loss=1.1210 acc=0.5852 宏F1=0.4365 加权F1=0.4969 mae=0.6474 corr=0.6043 | 15.1s
+2026-09-24 19:34:19,762 [INFO] epoch 3/10 loss=1.0438 acc=0.6030 宏F1=0.4926 加权F1=0.5426 mae=0.6131 corr=0.6344 | 16.0s
+2026-09-24 19:34:46,414 [INFO] epoch 4/10 loss=0.9980 acc=0.6003 宏F1=0.5344 加权F1=0.5734 mae=0.5940 corr=0.6530 | 18.4s
+2026-09-24 19:35:06,035 [INFO] epoch 5/10 loss=0.9519 acc=0.6236 宏F1=0.5722 加权F1=0.6055 mae=0.6002 corr=0.6535 | 19.6s
+2026-09-24 19:35:31,627 [INFO] epoch 6/10 loss=0.9208 acc=0.6387 宏F1=0.6102 加权F1=0.6359 mae=0.5902 corr=0.6585 | 17.8s
+2026-09-24 19:35:54,260 [INFO] epoch 7/10 loss=0.8992 acc=0.6319 宏F1=0.5824 加权F1=0.6130 mae=0.6050 corr=0.6640 | 19.8s
+2026-09-24 19:36:13,402 [INFO] epoch 8/10 loss=0.8859 acc=0.6305 宏F1=0.5921 加权F1=0.6205 mae=0.6117 corr=0.6639 | 19.1s
+2026-09-24 19:36:34,383 [INFO] epoch 9/10 loss=0.8784 acc=0.6429 宏F1=0.6119 加权F1=0.6375 mae=0.6000 corr=0.6651 | 21.0s
+2026-09-24 19:36:55,541 [INFO] epoch 10/10 loss=0.8712 acc=0.6346 宏F1=0.5947 加权F1=0.6230 mae=0.6127 corr=0.6626 | 19.2s
+2026-09-24 19:36:58,916 [INFO] 验证集 argmax: acc=0.6429 宏F1=0.6119 加权F1=0.6375 mae=0.6000 corr=0.6651
+2026-09-24 19:36:58,916 [INFO] 先验校正 τ=0.25: acc=0.6429 宏F1=0.6233 加权F1=0.6447
+2026-09-24 19:36:59,027 [INFO] 完成 238.1s → /root/gmcm/output_t21/lora_s46/metrics.json

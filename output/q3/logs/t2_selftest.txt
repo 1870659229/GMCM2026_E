@@ -1,0 +1,28 @@
+﻿python.exe : D:\py_project\GMCM2026_E\code\q2\t2_mat.py:49: UserWarning: enable_nested_tensor is True, but self.use_nes
+ted_tensor is False because encoder_layer.norm_first was True
+所在位置 C:\Users\18706\AppData\Local\Temp\genie-ps-1790219827766-z0j4xb.ps1:954 字符: 30
++ ... GMCM2026_E; & "C:\Users\18706\AppData\Local\Programs\Python\Python313 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\py_project\G..._first was True:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+[01] pred=Positive score=+0.206 conf=0.510
+    �ſ�={'text': 0.341, 'audio': 0.33, 'vision': 0.329}
+    ���ó̶�(����ڱ�)={'text': 0.746, 'audio': 0.033, 'vision': 0.221}
+    ���ó̶�(�ݶ�)={'text': 0.503, 'audio': 0.179, 'vision': 0.318}
+    �ڱ���ж�����={'text': 0.1399, 'audio': 0.0062, 'vision': 0.0413}
+    ��ģ̬ע������(��һ)={'text->audio': 0.79, 'text->vision': 0.767, 'audio->text': 0.798, 'audio->vision': 0.773, 'vision->text': 0.806, 'vision->audio': 0.79}
+[02] pred=Positive score=+0.195 conf=0.548
+    �ſ�={'text': 0.341, 'audio': 0.33, 'vision': 0.329}
+    ���ó̶�(����ڱ�)={'text': 0.948, 'audio': 0.023, 'vision': 0.028}
+    ���ó̶�(�ݶ�)={'text': 0.587, 'audio': 0.157, 'vision': 0.256}
+    �ڱ���ж�����={'text': 0.7968, 'audio': 0.0195, 'vision': 0.0239}
+    ��ģ̬ע������(��һ)={'text->audio': 0.753, 'text->vision': 0.752, 'audio->text': 0.754, 'audio->vision': 0.752, 'vision->text': 0.775, 'vision->audio': 0.753}
+[03] pred=Neutral score=-0.094 conf=0.440
+    �ſ�={'text': 0.34, 'audio': 0.331, 'vision': 0.329}
+    ���ó̶�(����ڱ�)={'text': 0.862, 'audio': 0.04, 'vision': 0.098}
+    ���ó̶�(�ݶ�)={'text': 0.518, 'audio': 0.193, 'vision': 0.289}
+    �ڱ���ж�����={'text': 0.3073, 'audio': 0.0142, 'vision': 0.0349}
+    ��ģ̬ע������(��һ)={'text->audio': 0.894, 'text->vision': 0.828, 'audio->text': 0.881, 'audio->vision': 0.86, 'vision->text': 0.898, 'vision->audio': 0.894}
+�Լ�ͨ�������ó̶���λ����Ҫ�Ⱦ���һ����

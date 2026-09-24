@@ -1,0 +1,29 @@
+2026-09-24 19:35:31,143 [INFO] 设备=cuda 变体=rdrop 种子=44
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 33058.72it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /root/gmcm/models/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.decoder.weight             | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/usr/local/lib/python3.11/dist-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+2026-09-24 19:35:36,609 [INFO] 可训参数 110.84M / 总参数 110.84M
+2026-09-24 19:36:20,202 [INFO] epoch 1/10 loss=1.2981 acc=0.6044 宏F1=0.4555 加权F1=0.5153 mae=0.6388 corr=0.6181 | 38.6s
+2026-09-24 19:37:03,616 [INFO] epoch 2/10 loss=1.0125 acc=0.6291 宏F1=0.5389 加权F1=0.5835 mae=0.5922 corr=0.6696 | 40.6s
+2026-09-24 19:37:53,566 [INFO] epoch 3/10 loss=0.7892 acc=0.6374 宏F1=0.5959 加权F1=0.6261 mae=0.5826 corr=0.6875 | 47.5s
+2026-09-24 19:38:39,113 [INFO] epoch 4/10 loss=0.6347 acc=0.6181 宏F1=0.5667 加权F1=0.6023 mae=0.6149 corr=0.6752 | 42.3s
+2026-09-24 19:39:21,757 [INFO] epoch 5/10 loss=0.5287 acc=0.6154 宏F1=0.5948 加权F1=0.6198 mae=0.5689 corr=0.6848 | 42.6s
+2026-09-24 19:40:06,266 [INFO] epoch 6/10 loss=0.4363 acc=0.6181 宏F1=0.5912 加权F1=0.6198 mae=0.5879 corr=0.6785 | 44.5s
+2026-09-24 19:40:06,266 [INFO] 早停：第 6 轮起连续 3 轮无提升（最优第 3 轮）
+2026-09-24 19:40:09,000 [INFO] 验证集 argmax: acc=0.6374 宏F1=0.5959 加权F1=0.6261 mae=0.5826 corr=0.6875
+2026-09-24 19:40:09,000 [INFO] 先验校正 τ=0.25: acc=0.6195 宏F1=0.5849 加权F1=0.6140
+2026-09-24 19:40:09,120 [INFO] 完成 278.0s → /root/gmcm/output_t21/rdrop_s44/metrics.json

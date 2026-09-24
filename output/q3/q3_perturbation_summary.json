@@ -1,0 +1,38 @@
+{
+  "n": 150,
+  "k": 5,
+  "mean_dconf": {
+    "evidence_grad": 0.0402,
+    "random": -0.002,
+    "lowest_grad": -0.0056,
+    "evidence_occ": 0.0378,
+    "modality_drop": 0.1972
+  },
+  "mean_dreg": {
+    "evidence_grad": 0.2911,
+    "random": 0.1106,
+    "lowest_grad": 0.0443,
+    "evidence_occ": 0.2276,
+    "modality_drop": 0.5817
+  },
+  "win_rate_evidence_grad_vs_random": 0.5933,
+  "win_rate_evidence_grad_vs_lowest": 0.5667,
+  "win_rate_evidence_occ_vs_random": 0.6467,
+  "main_modality_distribution": {
+    "text": 146,
+    "vision": 4
+  },
+  "mean_contribution": {
+    "text": 0.8359,
+    "audio": 0.0354,
+    "vision": 0.1286
+  },
+  "lexicon": {
+    "n_samples": 20,
+    "pooled_overlap_all": 0.0714,
+    "content_word_overlap": 0.0676,
+    "mean_content_overlap": 0.0658,
+    "n_words_all": 98,
+    "n_content_words": 74
+  }
+}

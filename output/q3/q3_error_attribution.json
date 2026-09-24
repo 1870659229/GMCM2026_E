@@ -1,0 +1,127 @@
+{
+  "model": "Q3 归因主干 mat_q3_noaug（不做缺失增强）",
+  "n_valid": 728,
+  "overall_metrics": {
+    "acc": 0.6374,
+    "f1_macro": 0.6103,
+    "f1_weighted": 0.6331,
+    "mae": 0.6455,
+    "pearson": 0.6442
+  },
+  "error_flow": {
+    "n": 728,
+    "n_wrong": 264,
+    "error_rate": 0.3626,
+    "adjacent_errors": 191,
+    "cross_level_errors": 73,
+    "adjacent_share_of_errors": 0.7235,
+    "cross_share_of_errors": 0.2765,
+    "per_class": [
+      {
+        "class": "Negative",
+        "support": 206,
+        "precision": 0.6561,
+        "recall": 0.7039,
+        "f1": 0.6792
+      },
+      {
+        "class": "Neutral",
+        "support": 184,
+        "precision": 0.478,
+        "recall": 0.413,
+        "f1": 0.4431
+      },
+      {
+        "class": "Positive",
+        "support": 338,
+        "precision": 0.6983,
+        "recall": 0.7189,
+        "f1": 0.7085
+      }
+    ],
+    "confusion_matrix": [
+      [
+        145,
+        31,
+        30
+      ],
+      [
+        33,
+        76,
+        75
+      ],
+      [
+        43,
+        52,
+        243
+      ]
+    ],
+    "spearman_with_is_wrong": {
+      "abs_true_score": -0.381,
+      "text_valid_len": -0.0717,
+      "audio_avail_rate": -0.0682,
+      "vision_avail_rate": -0.0843
+    }
+  },
+  "stratified": {
+    "spearman_with_is_wrong": {
+      "abs_true_score": -0.381,
+      "text_valid_len": -0.0717,
+      "audio_avail_rate": -0.0682,
+      "vision_avail_rate": -0.0843
+    }
+  },
+  "typical_errors_top": [
+    {
+      "id": "x2lOwQaAn4g$_$4",
+      "true_polarity": "Neutral",
+      "pred_polarity": "Positive",
+      "confidence": 0.9948999881744385,
+      "true_score": 0.0,
+      "text_valid_len": 20,
+      "audio_avail": 0.36,
+      "vision_avail": 0.28
+    },
+    {
+      "id": "rwNlqh0k1j4$_$15",
+      "true_polarity": "Negative",
+      "pred_polarity": "Positive",
+      "confidence": 0.993399977684021,
+      "true_score": -0.6669999957084656,
+      "text_valid_len": 45,
+      "audio_avail": 0.86,
+      "vision_avail": 0.86
+    },
+    {
+      "id": "TYJzg5IJN8o$_$7",
+      "true_polarity": "Neutral",
+      "pred_polarity": "Positive",
+      "confidence": 0.9912999868392944,
+      "true_score": 0.0,
+      "text_valid_len": 26,
+      "audio_avail": 0.48,
+      "vision_avail": 0.48
+    },
+    {
+      "id": "7r4vRxKLFCA$_$6",
+      "true_polarity": "Negative",
+      "pred_polarity": "Positive",
+      "confidence": 0.9911999702453613,
+      "true_score": -0.6669999957084656,
+      "text_valid_len": 39,
+      "audio_avail": 0.74,
+      "vision_avail": 0.74
+    },
+    {
+      "id": "f_ZJ7L14oYQ$_$21",
+      "true_polarity": "Positive",
+      "pred_polarity": "Negative",
+      "confidence": 0.9909999966621399,
+      "true_score": 2.0,
+      "text_valid_len": 24,
+      "audio_avail": 0.44,
+      "vision_avail": 0.44
+    }
+  ],
+  "note": "口径与 t24（Q2 集成归因）一致，便于两问横向对照"
+}

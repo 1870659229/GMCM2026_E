@@ -1,0 +1,68 @@
+{
+  "variant": "selfmm",
+  "root": "output\\q2\\t17_results",
+  "n_valid": 728,
+  "n_folds": 5,
+  "baseline_argmax_acc": 0.6621,
+  "prob_threshold": {
+    "oof_acc": 0.6332,
+    "in_sample_acc": 0.6635,
+    "full_set_thresholds": [
+      0.15,
+      0.05
+    ],
+    "fold_thresholds": [
+      [
+        0.25,
+        0.05
+      ],
+      [
+        0.5,
+        0.3
+      ],
+      [
+        0.55,
+        0.4
+      ],
+      [
+        0.4,
+        0.35
+      ],
+      [
+        0.45,
+        0.25
+      ]
+    ]
+  },
+  "reg_threshold": {
+    "oof_acc": 0.6415,
+    "in_sample_acc": 0.6525,
+    "full_set_thresholds": [
+      0.2,
+      -0.1
+    ],
+    "fold_thresholds": [
+      [
+        0.3,
+        -0.1
+      ],
+      [
+        0.2,
+        -0.1
+      ],
+      [
+        0.2,
+        -0.1
+      ],
+      [
+        0.2,
+        -0.2
+      ],
+      [
+        0.2,
+        -0.2
+      ]
+    ]
+  },
+  "note": "out-of-fold 为该策略的真实可指望增益；in-sample 仅作上界参考，不可作为主结果"
+}

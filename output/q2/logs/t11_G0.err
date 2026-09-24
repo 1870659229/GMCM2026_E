@@ -1,0 +1,25 @@
+2026-09-24 13:39:35,457 [INFO] 计算设备: cpu
+2026-09-24 13:39:35,990 [INFO] 数据就绪: train=3395 valid=728；注入标定 n_seg=2.77 seg_len=2.47
+2026-09-24 13:39:35,993 [INFO] ---- G0：最朴素 Transformer：缺失仅做注意力屏蔽 ----
+D:\py_project\GMCM2026_E\code\q2\t2_mat.py:55: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+2026-09-24 13:39:51,619 [INFO] epoch 1/30 loss=1.2233 | valid acc=0.6003 f1=0.4522 mae=0.6499 pearson=0.6019 | 14.7s
+2026-09-24 13:40:04,700 [INFO] epoch 2/30 loss=1.0140 | valid acc=0.6113 f1=0.5430 mae=0.5912 pearson=0.6454 | 13.1s
+2026-09-24 13:40:17,758 [INFO] epoch 3/30 loss=0.9367 | valid acc=0.6003 f1=0.5333 mae=0.5990 pearson=0.6417 | 13.0s
+2026-09-24 13:40:30,886 [INFO] epoch 4/30 loss=0.8835 | valid acc=0.6374 f1=0.6018 mae=0.5889 pearson=0.6485 | 13.1s
+2026-09-24 13:40:44,397 [INFO] epoch 5/30 loss=0.8541 | valid acc=0.6209 f1=0.5737 mae=0.6173 pearson=0.6416 | 13.5s
+2026-09-24 13:40:58,255 [INFO] epoch 6/30 loss=0.8101 | valid acc=0.6181 f1=0.5941 mae=0.6076 pearson=0.6380 | 13.9s
+2026-09-24 13:41:11,691 [INFO] epoch 7/30 loss=0.7637 | valid acc=0.6291 f1=0.5999 mae=0.6714 pearson=0.6334 | 13.4s
+2026-09-24 13:41:25,176 [INFO] epoch 8/30 loss=0.6950 | valid acc=0.5920 f1=0.5496 mae=0.6297 pearson=0.6178 | 13.5s
+2026-09-24 13:41:38,421 [INFO] epoch 9/30 loss=0.6608 | valid acc=0.5893 f1=0.5776 mae=0.6522 pearson=0.5986 | 13.2s
+2026-09-24 13:41:51,899 [INFO] epoch 10/30 loss=0.6235 | valid acc=0.6085 f1=0.5481 mae=0.7379 pearson=0.6029 | 13.5s
+2026-09-24 13:42:05,619 [INFO] epoch 11/30 loss=0.5915 | valid acc=0.5920 f1=0.5860 mae=0.6537 pearson=0.5973 | 13.7s
+2026-09-24 13:42:19,197 [INFO] epoch 12/30 loss=0.5446 | valid acc=0.6085 f1=0.5587 mae=0.7787 pearson=0.6021 | 13.6s
+2026-09-24 13:42:19,199 [INFO] 早停：第 12 轮起连续 8 轮无提升（最优在第 4 轮）
+2026-09-24 13:42:19,212 [INFO] [G0] 训练完成：最优第 4 轮 acc=0.6374（163.2s）
+2026-09-24 13:42:20,500 [INFO] [G0 / complete     ] acc=0.6374 宏F1=0.6018 mae=0.5889 pearson=0.6485
+2026-09-24 13:42:20,502 [INFO] [G0 / text_30_mid  ] acc=0.6332 宏F1=0.5993 mae=0.5888 pearson=0.6493
+2026-09-24 13:42:20,502 [INFO] [G0 / audio_30_mid ] acc=0.6374 宏F1=0.6018 mae=0.5888 pearson=0.6486
+2026-09-24 13:42:20,502 [INFO] [G0 / vision_30_mid] acc=0.6374 宏F1=0.6036 mae=0.5894 pearson=0.6469
+2026-09-24 13:42:20,507 [WARNING] 未评估 G4，跳过位置规律矩阵（用 --groups 指定时属正常）
+2026-09-24 13:42:20,508 [INFO] 全部完成，总耗时 165.1s；产出 → t11_module_ablation_metrics.json / t11_module_scenarios.csv

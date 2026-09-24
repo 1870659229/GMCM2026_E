@@ -1,0 +1,6 @@
+﻿strategy,acc,kind,t_hi,t_lo
+argmax(prob),0.6621,baseline,,
+prob-threshold,0.6332,out-of-fold,0.15,0.05
+prob-threshold,0.6635,in-sample(上界参考),0.15,0.05
+reg-threshold,0.6415,out-of-fold,0.2,-0.1
+reg-threshold,0.6525,in-sample(上界参考),0.2,-0.1

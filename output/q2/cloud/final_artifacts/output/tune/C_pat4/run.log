@@ -1,0 +1,21 @@
+2026-09-24 14:03:33,469 [INFO] 计算设备: cuda
+2026-09-24 14:03:33,490 [INFO] GPU: NVIDIA GeForce RTX 3090
+2026-09-24 14:03:33,647 [INFO] 数据加载: train=3395 valid=728（text 侧改由 BERT 现场编码）
+2026-09-24 14:03:33,944 [INFO] 注入标定: n_seg_mean=2.77 seg_len_mean=2.47
+/usr/local/lib/python3.11/dist-packages/torch/nn/modules/transformer.py:307: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+2026-09-24 14:03:35,236 [INFO] 参数量: 总 110.8M（其中 BERT 文本塔 109.5M，其余 MAT 主干 1.4M）
+2026-09-24 14:03:48,353 [INFO] epoch 1/12 loss=1.2410 | valid acc=0.5962 宏F1=0.4439 加权F1=0.5046 mae=0.6696 pearson=0.6239 | 12.1s
+2026-09-24 14:03:59,892 [INFO] epoch 2/12 loss=0.9539 | valid acc=0.6085 宏F1=0.5399 加权F1=0.5816 mae=0.5583 pearson=0.6789 | 11.1s
+2026-09-24 14:04:11,068 [INFO] epoch 3/12 loss=0.7951 | valid acc=0.6126 宏F1=0.6110 加权F1=0.6230 mae=0.5700 pearson=0.6787 | 10.7s
+2026-09-24 14:04:22,133 [INFO] epoch 4/12 loss=0.6485 | valid acc=0.6374 宏F1=0.6057 加权F1=0.6335 mae=0.6095 pearson=0.6741 | 10.6s
+2026-09-24 14:04:33,242 [INFO] epoch 5/12 loss=0.5486 | valid acc=0.6374 宏F1=0.6100 加权F1=0.6362 mae=0.5987 pearson=0.6857 | 10.7s
+2026-09-24 14:04:43,843 [INFO] epoch 6/12 loss=0.4378 | valid acc=0.5920 宏F1=0.5936 加权F1=0.6060 mae=0.5616 pearson=0.6728 | 10.6s
+2026-09-24 14:04:54,350 [INFO] epoch 7/12 loss=0.3905 | valid acc=0.6291 宏F1=0.6027 加权F1=0.6297 mae=0.5665 pearson=0.6866 | 10.5s
+2026-09-24 14:05:05,002 [INFO] epoch 8/12 loss=0.3287 | valid acc=0.6236 宏F1=0.5894 加权F1=0.6188 mae=0.5713 pearson=0.6930 | 10.7s
+2026-09-24 14:05:05,002 [INFO] 早停：第 8 轮起连续 4 轮无提升（最优在第 4 轮）
+2026-09-24 14:05:05,754 [INFO] 最优权重 → /root/gmcm/output/tune/C_pat4/mat_mm_ft.pt（第 4 轮，acc=0.6374）
+2026-09-24 14:05:05,755 [WARNING] GMCM_MM_FT_ABLATION=0，本次跳过消融矩阵
+2026-09-24 14:05:05,755 [INFO] 平凡基线: 多数类 Acc=0.4643, 均值回归 MAE=0.7808
+2026-09-24 14:05:05,801 [INFO] 附件3 推理完成: {'Positive': 19, 'Neutral': 6, 'Negative': 5}
+2026-09-24 14:05:05,801 [INFO] 全部完成，总耗时 92.3s；指标 → /root/gmcm/output/tune/C_pat4/t8_finetune_mm_metrics.json
