@@ -1,0 +1,109 @@
+{
+  "note": "预设组合（无权重搜索）；选择依据为成员自身分类能力（宏F1 排名），非验证集搜索",
+  "n_valid": 728,
+  "n_boot": 2000,
+  "key_comparison": [
+    "cls_main_t8",
+    "reg_recommended"
+  ],
+  "combos": [
+    {
+      "combo": "single_main",
+      "desc": "单主干（分类最强单模）",
+      "members": "main",
+      "n_members": 1,
+      "acc": 0.6484,
+      "f1_macro": 0.6254,
+      "f1_weighted": 0.6475,
+      "prior_acc": 0.6484,
+      "prior_f1_macro": 0.6311,
+      "prior_f1_weighted": 0.6517,
+      "mae": 0.596,
+      "pearson": 0.6465
+    },
+    {
+      "combo": "cls_main_t8",
+      "desc": "分类导向：main+t8（宏F1 前二）",
+      "members": "main+t8",
+      "n_members": 2,
+      "acc": 0.6593,
+      "f1_macro": 0.6357,
+      "f1_weighted": 0.659,
+      "prior_acc": 0.647,
+      "prior_f1_macro": 0.6321,
+      "prior_f1_weighted": 0.6516,
+      "mae": 0.5604,
+      "pearson": 0.6864
+    },
+    {
+      "combo": "cls_main_t8_selfmm",
+      "desc": "分类导向：main+t8+t17_selfmm",
+      "members": "main+t8+t17_selfmm",
+      "n_members": 3,
+      "acc": 0.647,
+      "f1_macro": 0.6094,
+      "f1_weighted": 0.6386,
+      "prior_acc": 0.6511,
+      "prior_f1_macro": 0.6274,
+      "prior_f1_weighted": 0.6516,
+      "mae": 0.5559,
+      "pearson": 0.6947
+    },
+    {
+      "combo": "reg_t14_three",
+      "desc": "回归导向：main+t7+t8",
+      "members": "main+t7+t8",
+      "n_members": 3,
+      "acc": 0.6511,
+      "f1_macro": 0.6192,
+      "f1_weighted": 0.6463,
+      "prior_acc": 0.6401,
+      "prior_f1_macro": 0.6193,
+      "prior_f1_weighted": 0.6422,
+      "mae": 0.553,
+      "pearson": 0.6972
+    },
+    {
+      "combo": "reg_recommended",
+      "desc": "当前推荐：main+t7+t8+t17_selfmm",
+      "members": "main+t7+t8+t17_selfmm",
+      "n_members": 4,
+      "acc": 0.647,
+      "f1_macro": 0.6094,
+      "f1_weighted": 0.6386,
+      "prior_acc": 0.647,
+      "prior_f1_macro": 0.6208,
+      "prior_f1_weighted": 0.6461,
+      "mae": 0.5523,
+      "pearson": 0.6997
+    }
+  ],
+  "stats": {
+    "comparison": "cls_main_t8 − reg_recommended（分类导向 − 当前推荐）",
+    "mcnemar": {
+      "a_wrong_b_right": 19,
+      "a_right_b_wrong": 28,
+      "p_exact_two_sided": 0.243
+    },
+    "paired_bootstrap": {
+      "acc": {
+        "mean_diff_pp": 1.228,
+        "ci95_pp": [
+          -0.549,
+          3.159
+        ],
+        "p_two_sided": 0.221
+      },
+      "f1_macro": {
+        "mean_diff_pp": 2.628,
+        "ci95_pp": [
+          0.748,
+          4.653
+        ],
+        "p_two_sided": 0.007
+      }
+    },
+    "verdict": "**差异不显著**：Acc 的 95% CI 跨 0，不能宣称分类导向更好"
+  },
+  "total_seconds": 56.2
+}

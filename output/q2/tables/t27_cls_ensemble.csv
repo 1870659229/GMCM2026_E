@@ -1,0 +1,6 @@
+﻿combo,desc,members,n_members,acc,f1_macro,f1_weighted,prior_acc,prior_f1_macro,prior_f1_weighted,mae,pearson
+single_main,单主干（分类最强单模）,main,1,0.6484,0.6254,0.6475,0.6484,0.6311,0.6517,0.596,0.6465
+cls_main_t8,分类导向：main+t8（宏F1 前二）,main+t8,2,0.6593,0.6357,0.659,0.647,0.6321,0.6516,0.5604,0.6864
+cls_main_t8_selfmm,分类导向：main+t8+t17_selfmm,main+t8+t17_selfmm,3,0.647,0.6094,0.6386,0.6511,0.6274,0.6516,0.5559,0.6947
+reg_t14_three,回归导向：main+t7+t8,main+t7+t8,3,0.6511,0.6192,0.6463,0.6401,0.6193,0.6422,0.553,0.6972
+reg_recommended,当前推荐：main+t7+t8+t17_selfmm,main+t7+t8+t17_selfmm,4,0.647,0.6094,0.6386,0.647,0.6208,0.6461,0.5523,0.6997
