@@ -61,8 +61,6 @@ LEGEND_SHORT: Dict[str, str] = {
     "TA": "文本+音频", "TV": "文本+视觉", "AV": "音频+视觉", "TAV": "三模态段级",
 }
 SEV_LAST_HI = 150                  # 严重度分箱右端裁剪值（与 t6 口径一致）
-LEGEND_Y = -0.06                   # 共享图例相对画布底边的位置（先 tight_layout 再放图例）
-LEGEND_Y_ROTATED = -0.16           # 刻度标签带旋转的面板需要更大的下方留白
 PANEL_WSPACE = 0.60                # 双 y 轴面板之间需要额外水平间距，避免轴标题互相侵占
 HIST_HEADROOM = 1.32               # 直方图顶端留白倍数（给判据说明留出空白带）
 
@@ -113,7 +111,7 @@ def fig_degradation_curves(abl: pd.DataFrame, trivial: Dict[str, float]) -> Path
                 ST.proxy(ST.COLOR["faint"], ":", "", f"均值回归基线（{trivial['mae_mean_pred']:.3f}）")]
     # 10 项图例分 5 列会横向溢出画布，改用 4 列；先排版再放图例，避免 x 轴标题被压
     fig.tight_layout()
-    ST.legend_below(fig, handles, [h.get_label() for h in handles], ncol=4, y=LEGEND_Y)
+    ST.legend_below(fig, handles, [h.get_label() for h in handles], ncol=4)
     return ST.save_png(fig, C.FIG_DIR / "fig_q2_degradation_curves.png")
 
 
@@ -157,8 +155,7 @@ def fig_position_availability(abl: pd.DataFrame, avail: pd.DataFrame,
     handles = [ST.proxy(ST.COLOR["audio"], "-", "s", "模型 Accuracy"),
                ST.proxy(ST.COLOR["text"], "-", "s", "单模态线性探针 Pearson")]
     fig.tight_layout()
-    ST.legend_below(fig, handles, [x.get_label() for x in handles], ncol=LEGEND_NCOL_NARROW,
-                    y=LEGEND_Y)
+    ST.legend_below(fig, handles, [x.get_label() for x in handles], ncol=LEGEND_NCOL_NARROW)
     return ST.save_png(fig, C.FIG_DIR / "fig_q2_position_availability.png")
 
 
@@ -210,8 +207,7 @@ def fig_train_gate_severity(hist: pd.DataFrame, gate: pd.DataFrame,
                          ST.COMBO_MARKER[m[0].upper()], f"{ST.MODALITY_CN[m]}门控")
                 for m in C.MODALITIES]
     fig.tight_layout()
-    ST.legend_below(fig, handles, [x.get_label() for x in handles], ncol=LEGEND_NCOL_WIDE,
-                    y=LEGEND_Y_ROTATED)
+    ST.legend_below(fig, handles, [x.get_label() for x in handles], ncol=LEGEND_NCOL_WIDE)
     return ST.save_png(fig, C.FIG_DIR / "fig_q2_train_gate_severity.png")
 
 
@@ -244,8 +240,7 @@ def fig_detector(base: pd.DataFrame, a3: pd.DataFrame) -> Path:
     handles = [ST.proxy(ST.COLOR["audio"], "-", "s", f"附件2 基线（误报 0%，n={len(base)}）"),
                ST.proxy(ST.COLOR["text"], "-", "s", f"附件3（n={len(a3)}）")]
     fig.tight_layout()
-    ST.legend_below(fig, handles, [x.get_label() for x in handles], ncol=LEGEND_NCOL_NARROW,
-                    y=LEGEND_Y)
+    ST.legend_below(fig, handles, [x.get_label() for x in handles], ncol=LEGEND_NCOL_NARROW)
     return ST.save_png(fig, C.FIG_DIR / "fig_q2_detector_calibration.png")
 
 

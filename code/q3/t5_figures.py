@@ -50,7 +50,6 @@ RAW_TEXT_CHARS = 96               # 原始文本按此列宽折行，避免越�
 PROTO_COLOR: Tuple[str, ...] = (ST.COLOR["text"], ST.COLOR["neutral"],
                                 ST.COLOR["audio"], ST.COLOR["accent"])
 PROTO_LABEL: Tuple[str, ...] = ("梯度证据", "随机 k 个", "最低 k 个", "整模态屏蔽")
-LEGEND_Y = -0.06                   # 共享图例位置（先 tight_layout 再放图例）
 BAR_LABEL_PAD = 0.012              # 数值标签离柱顶/误差棒上端的间距（数据单位）
 PANEL_WSPACE = 0.42                # 面板间距：过小会让左面板的长标签顶到右面板标签
 LABEL_EVERY_NTH = 2                # 逐样本图的编号标注间隔（保持横排正着，避免挤压）
@@ -232,7 +231,7 @@ def fig_contribution(df: pd.DataFrame) -> Path:
 
     handles = [ST.proxy(MOD_COLOR[m], "none", "s", MOD_CN[m]) for m in C.MODALITIES]
     fig.tight_layout()
-    ST.legend_below(fig, handles, [h.get_label() for h in handles], ncol=3, y=LEGEND_Y)
+    ST.legend_below(fig, handles, [h.get_label() for h in handles], ncol=3)
     return ST.save_png(fig, C.Q3_FIG_DIR / "fig_q3_modality_contribution.png")
 
 
@@ -269,7 +268,7 @@ def fig_perturbation(summary: Dict[str, Any], detail: pd.DataFrame) -> Path:
     handles = [ST.proxy(PROTO_COLOR[i], "none", "s", PROTO_LABEL[i]) for i in range(len(protos))]
     handles.append(ST.proxy(ST.COLOR["neutral"], "--", "", "y = x（等价线）"))
     fig.tight_layout()
-    ST.legend_below(fig, handles, [h.get_label() for h in handles], ncol=5, y=LEGEND_Y)
+    ST.legend_below(fig, handles, [h.get_label() for h in handles], ncol=5)
     return ST.save_png(fig, C.Q3_FIG_DIR / "fig_q3_perturbation.png")
 
 

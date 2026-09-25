@@ -53,6 +53,7 @@ TICK_LABEL_SIZE: float = 8.0
 LEGEND_FONT_SIZE: float = 8.0
 PANEL_LABEL_SIZE: float = 9.0
 NOTE_FONT_SIZE: float = 7.5
+LEGEND_GAP_PT: float = 5.0           # 图例顶边与最下方轴文字之间的固定间距（pt）
 
 # ------------------------------------------------------------------ 版心尺寸模型
 PAGE_WIDTH_IN: float = 5.77          # A4 版心宽：21 − 2×3.17 cm
@@ -190,16 +191,50 @@ def style_axes(ax: Axes, grid_axis: Optional[str] = "y") -> None:
         ax.grid(False)
 
 
+def _southmost_text_bottom(fig: Figure, renderer) -> Optional[float]:
+    """所有轴文字中最低的底边显示坐标（原点左下）；无文字时返回 None。
+
+    取 x 轴标题、x 刻度标签与轴内注释的并集下沿，作为"图内容下边界"。
+    """
+    lowest: Optional[float] = None
+    for ax in fig.axes:
+        cands: List[Any] = [ax.xaxis.label, *ax.get_xticklabels(), *ax.texts]
+        for t in cands:
+            if t is None or not t.get_visible() or not t.get_text():
+                continue
+            box = t.get_window_extent(renderer)
+            if box.height <= 0 or box.width <= 0:
+                continue
+            lowest = box.y0 if lowest is None else min(lowest, box.y0)
+    return lowest
+
+
 def legend_below(fig: Figure, handles: Sequence, labels: Sequence[str],
-                 ncol: int = 4, y: float = -0.06) -> Legend:
+                 ncol: int = 4, gap_pt: float = LEGEND_GAP_PT,
+                 y: Optional[float] = None) -> Legend:
     """整图共享图例，放在图下方一行，腾出面板空间并避免遮挡数据。
 
     须在 `fig.tight_layout()` **之后**调用：tight_layout 会下推 x 轴标题，
     若先放图例则两者会叠在一起。
+
+    **间距语义**：默认以 `gap_pt` 给出图例顶边与**最下方轴文字**之间的固定间距，
+    因此不随画布高度漂移（以整图高度为分母的归一化偏移会让 1.5 in 与 4.8 in 的
+    画布产生 3 倍以上的视觉差异）。`y` 是旧接口的归一化偏移，仅当显式传入时
+    生效，新代码不要使用。
     """
-    return fig.legend(handles, labels, loc="upper center", ncol=ncol,
-                      bbox_to_anchor=(0.5, y), frameon=False,
-                      fontsize=LEGEND_FONT_SIZE)
+    lg = fig.legend(handles, labels, loc="upper center", ncol=ncol,
+                    bbox_to_anchor=(0.5, 0.0), frameon=False,
+                    fontsize=LEGEND_FONT_SIZE)
+    if y is not None:
+        lg.set_bbox_to_anchor((0.5, y), transform=fig.transFigure)
+        return lg
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    gap_px = gap_pt / 72.0 * fig.dpi
+    bottom = _southmost_text_bottom(fig, renderer)
+    top_px = gap_px if bottom is None else bottom - gap_px
+    lg.set_bbox_to_anchor((0.5, top_px / fig.bbox.height), transform=fig.transFigure)
+    return lg
 
 
 def proxy(color: str, ls: str = "-", marker: str = "", label: str = "") -> Line2D:
@@ -281,11 +316,26 @@ def _lint_text_vs_data(ax: Axes, renderer, idx: int) -> List[str]:
     return issues
 
 
+def _in_range_ticklabels(axis, lo: float, hi: float) -> List[Any]:
+    """只保留落在数据范围内的刻度标签。
+
+    自动刻度器会给出视窗之外的刻度（如 xlim 为 0 至 70 时仍有 `-20`、`80`），
+    它们**不渲染**，但 bbox 存在，纳入重叠判定会产生假警报。
+    """
+    locs = list(axis.get_ticklocs())
+    labels = list(axis.get_ticklabels())
+    if len(locs) != len(labels):
+        return labels
+    return [t for loc, t in zip(locs, labels) if lo - 1e-9 <= loc <= hi + 1e-9]
+
+
 def _text_boxes(ax: Axes, renderer) -> List[Tuple[str, Any]]:
     """轴上参与重叠判定的文字：轴标题、面板标签、刻度标签、面板注释。"""
     cands: List[Any] = [ax.xaxis.label, ax.yaxis.label, ax.title,
                         getattr(ax, "_left_title", None)]
-    cands += list(ax.get_xticklabels()) + list(ax.get_yticklabels()) + list(ax.texts)
+    cands += _in_range_ticklabels(ax.xaxis, *ax.get_xlim())
+    cands += _in_range_ticklabels(ax.yaxis, *ax.get_ylim())
+    cands += list(ax.texts)
     return [(t.get_text(), t.get_window_extent(renderer))
             for t in cands if t is not None and t.get_visible() and t.get_text()]
 

@@ -179,8 +179,8 @@ def make_figure(results: List[Dict[str, Any]]) -> None:
     order = [c for c in COMBO_ORDER if c in seen] or seen
     handles = [ST.proxy(ST.COMBO_COLOR.get(c, ST.COLOR["neutral"]), "none",
                         ST.COMBO_MARKER.get(c, "o"), ST.COMBO_CN.get(c, c)) for c in order]
-    ST.legend_below(fig, handles, [h.get_label() for h in handles], ncol=4)
     fig.tight_layout()
+    ST.legend_below(fig, handles, [h.get_label() for h in handles], ncol=4)
     out = C.FIG_DIR / "t23_degradation_law.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     ST.save_png(fig, out)

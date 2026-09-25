@@ -52,7 +52,6 @@ LEN_QUANTILES = (0.0, 0.33, 0.67, 1.0)         # 文本/音视可用率的分位
 TOP_ERRORS = 10
 MODEL_CN: Dict[str, str] = {"frozen_MAT": "冻特征主干", "mm_finetune": "联合微调"}
 MODEL_SHOWN_CONDITIONS: Tuple[str, ...] = ("T", "AV", "TAV")   # 错误增长面板的代表性组合
-LEGEND_Y = -0.10                   # 共享图例位置（先 tight_layout 再放图例）
 
 
 # ---------------------------------------------------------------- (1) 错误流向
@@ -249,7 +248,7 @@ def make_figure(strata: pd.DataFrame, growth: List[Dict[str, Any]]) -> None:
     handles += [ST.proxy(ST.COMBO_COLOR[c], "none", "s", ST.COMBO_CN[c])
                 for c in MODEL_SHOWN_CONDITIONS]
     fig.tight_layout()
-    ST.legend_below(fig, handles, [h.get_label() for h in handles], ncol=5, y=LEGEND_Y)
+    ST.legend_below(fig, handles, [h.get_label() for h in handles], ncol=5)
 
     out = C.FIG_DIR / "t24_error_attribution.png"
     out.parent.mkdir(parents=True, exist_ok=True)
