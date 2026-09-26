@@ -6,7 +6,7 @@
 ## 一、为什么会有这次更新
 
 1. **配图规范升级**：全部插图改为 **300dpi PNG**，画布宽度锁定论文版心宽（A4 − 左右 3.17cm ≈ 5.77 in）。
-   原因是旧图画布过宽（3/4 面板图达 11.6/15.5 in），插入论文后被等比缩小，**印刷字号只剩 3~4 pt，不可读**；
+   原因是旧图画布过宽（3/4 面板图达 11.6/15.5 in），插入论文后被等比缩小，**印刷字号只剩 3 至 4 pt，不可读**；
    现在锁定版心宽后，印刷字号＝设定值 8.5 pt。
 2. **配图统一风格**：新增统一样式模块 `academic_style.py`（字体、语义配色、灰度可分线型、图例下移共享、
    面板 `(a)(b)` 短标签、导出前自检）。
@@ -94,13 +94,13 @@ Q3 是**首次交付**，没有增量概念——请直接使用整包 `q3_hando
 
 | 包内路径 | 为什么关键 |
 |---|---|
-| `q2_handoff/predictions/t18_final_a3_predictions.csv` | ★ **附件3 最终提交文件**（30 条，推荐口径 `t14_plus_selfmm`）。原包只有冻特征主干与 t8 变体的预测，**没有最终提交版本** |
-| `q2_handoff/metrics/t18_super_ensemble_metrics.json` | ★ **最终推荐口径的全部指标**：Acc 0.6470 / 宏F1 0.6094（先验校正 0.6208）/ 加权F1 0.6386 / MAE 0.5523 / Corr 0.6997，及附件3 预测分布 |
+| `q2_handoff/predictions/t18_final_a3_predictions.csv` | ★ **附件3 最终提交文件**（30 条，推荐方案 `t14_plus_selfmm`）。原包只有冻特征主干与 t8 变体的预测，**没有最终提交版本** |
+| `q2_handoff/metrics/t18_super_ensemble_metrics.json` | ★ **最终推荐方案的全部指标**：Acc 0.6470 / 宏F1 0.6094（先验校正 0.6208）/ 加权F1 0.6386 / MAE 0.5523 / Corr 0.6997，及附件3 预测分布 |
 | `q2_handoff/metrics/t23_degradation_summary.json` | ★ 题面 3.(2) 要求的**退化规律**汇总：ΔCorr = a·r^0.759±0.011、κ=81.6、head 1.50× |
 | `q2_handoff/metrics/t24_error_attribution.json` | ★ 题面 3.(4) 要求的**错误归因**汇总：n=728、相邻档 76%、Neutral F1 0.410、\|y\| 相关 −0.432 |
 | `q2_handoff/metrics/t18_tta_metrics.json` | TTA 被否定的证据（论文方法论章节的负面结论素材） |
 | `q2_handoff/metrics/t19_threshold_calib.json` | 阈值标定被否定的证据（同上） |
-| `q2_handoff/metrics/t20_datastructure.json` | 数据结构探查结论（口径与先验分布的依据） |
+| `q2_handoff/metrics/t20_datastructure.json` | 数据结构探查结论（先验分布的依据） |
 
 > 校验方式：以上 7 个文件已逐一与磁盘最新产物做哈希比对，**全部一致**。
 > 打包脚本 `code/q2/t16_pack_handoff.py` 的清单已同步修正，后续重打不会再漏。

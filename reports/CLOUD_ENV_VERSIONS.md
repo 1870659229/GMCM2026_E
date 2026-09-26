@@ -53,7 +53,7 @@ print(sys.version.split()[0], torch.__version__, torch.version.cuda,
   仅能从日志路径 `/usr/local/lib/python3.11/dist-packages/torch/` 确认 Python 为 3.11。
   故本次起，环境版本按本文件留档，避免再次出现"只能靠推断"。
 
-## 4. 装机流程（本次实测，2026-09-24 18:17~18:36）
+## 4. 装机流程（本次实测，2026-09-24 18:17 至 18:36）
 
 | 步骤 | 命令 | 实测结果 |
 |---|---|---|

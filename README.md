@@ -19,7 +19,7 @@
 
 ### 核心指标（验证集 n = 728，均为实测产物，非估计）
 
-| 口径 | Acc | 宏 F1 | 加权 F1 | MAE | Pearson |
+| 模型 | Acc | 宏 F1 | 加权 F1 | MAE | Pearson |
 |---|---|---|---|---|---|
 | Q2 冻特征主干（`main`） | 0.6484 | 0.6254 | 0.6475 | 0.5960 | 0.6465 |
 | **Q2 最终推荐集成**（`t14_plus_selfmm`） | **0.6470** | **0.6094**（先验校正 0.6208） | 0.6386 | **0.5523** | **0.6997** |
@@ -27,7 +27,7 @@
 | 平凡基线（多数类） | 0.4643 | — | — | 0.7808 | — |
 
 - 来源：`output/q2/t18_super_ensemble_metrics.json`、`output/q3/q3_noaug_metrics.json`（含逐轮训练历史）。
-- Q2 最终提交口径对应 `output/q2/t18_final_a3_predictions.csv`（附件3 30 条：正 17 / 中 9 / 负 4）。
+- Q2 最终提交版本对应 `output/q2/t18_final_a3_predictions.csv`（附件3 30 条：正 17 / 中 9 / 负 4）。
 - **主要瓶颈在特征层而非融合层**：线性探针 Pearson 为文本 0.547 / 视觉 0.179 / 音频 0.079，
   音视频特征本身几乎不含情感信号——这是 8 类结构/正则改进全部无效的根本原因（见 `reports/Q2_V2_RESULTS.md`）。
 
@@ -50,7 +50,6 @@ GMCM2026_E/
 ├── E题/                           # ⛔ 原始数据（不入库）
 ├── models/                        # ⛔ 预训练权重 bert-base-uncased / wav2vec2-base-960h（不入库）
 ├── tools/                         # ⛔ OpenFace 2.2.0（不入库）
-├── plan.md / todo.md              # 方案与待办（A~F 阶段进度）
 ├── CODEBUDDY.md (= AGENTS.md)     # 项目级上下文记忆：进度、目录、环境约束、关键数据事实
 └── .gitignore
 ```
@@ -81,7 +80,7 @@ GMCM2026_E/
 ### 4.1 准备数据与模型（不入库，需手动放置）
 
 ```
-E题/E题数据/                                     # 附件1~4 原始数据（赛题方提供）
+E题/E题数据/                                     # 附件1 至 4 原始数据（赛题方提供）
 models/bert-base-uncased/                        # 文本编码器
 models/wav2vec2-base-960h/                       # 词级对齐用（Q1）
 tools/OpenFace_2.2.0_win_x64/                    # 视觉特征提取（Q1）
@@ -108,7 +107,7 @@ export GMCM_ROOT=/your/path/GMCM2026_E      # 其余路径默认由 GMCM_ROOT �
 |---|---|
 | Q1 特征提取与对齐（全流程） | `python code/q1/t2_organize.py` → `t3_extract_audio` → `t4_extract_vision` → `t5_extract_text` → `t6_align` → `t7_merge_crossval` → `t8_summary` |
 | Q2 全量训练 + 32 组消融 + 附件3 推理 | `python code/q2/t5_full.py` |
-| Q2 最终集成（生成提交口径预测） | `python code/q2/t18_super_ensemble.py` |
+| Q2 最终集成（生成提交版本预测） | `python code/q2/t18_super_ensemble.py` |
 | Q3 主干训练 + 归因 + 解释卡 | `python code/q3/t1_noaug_trunk.py` → `t2_attribution.py` → `t3_explain_a4.py` → `t4_perturbation.py` |
 | 重绘论文全部插图 | `q2/t4_figures.py` → `q2/t23_degradation_law.py` → `q2/t24_error_attribution.py` → `q2/t25_confusion_figure.py` → `q3/t5_figures.py` → `q1/t8_summary.py`（均为 300 dpi PNG） |
 
@@ -130,8 +129,7 @@ python code/q3/t6_pack_handoff.py --dry-run     # Q3 交接包（可加 --with-m
 |---|---|
 | **`CODE_OUTPUTS_MANIFEST.md`** | ★ 唯一索引：脚本 → 运行方式 → 产物 → 关键数值反查 → 一键复现 → 归档清单 |
 | **`REMAINING_WORK.md`** | ★ 题面逐条合规表 + 剩余工作清单（含待决事项与风险） |
-| `ANALYSIS_MODELING_REPORT.md` | 建模方案与实现细节（问题拆解、公式、假设、求解策略） |
-| `RESULTS_REPORT.md` | 全部实测数值汇总 |
+| **`TECHNICAL_REPORT.md`** | ★ 统一技术文档：完整问题分析 + 建模求解思路 + 关键实测结果（2026-09-25 更新后的结果） |
 | `Q2_V2_RESULTS.md` | Q2 扩展实验：有效手段与被多种子否定的负面结论 |
 | `Q2_PLAN_V2.md` / `Q2_T17_RESULTS.md` | Q2 v2 实验计划与变体种子结果 |
 | `LITERATURE_BENCHMARK_SURVEY.md` | 与 MulT 等文献的指标对标与差距归因 |
@@ -143,17 +141,17 @@ python code/q3/t6_pack_handoff.py --dry-run     # Q3 交接包（可加 --with-m
 
 ---
 
-## 6. 复现与口径注意事项
+## 6. 复现与数值说明注意事项
 
 1. **数据版本唯一**：全程使用附件2 的 `aligned_50` 版本，`unaligned_50` 未被任何脚本引用（题面硬性要求）。
-2. **语音特征两套口径并存**：Q1 基于附件1 原始视频自建 **50 维**（openSMILE eGeMAPSv02 LLD 25 + Δ25）；
+2. **语音特征两套定义并存**：Q1 基于附件1 原始视频自建 **50 维**（openSMILE eGeMAPSv02 LLD 25 + Δ25）；
    附件2 官方语音为 **74 维**（COVAREP）。两套服务于不同问题，论文中须分别说明。
 3. **Q3 主干与 Q2 最终集成不是同一模型**：Q3 使用**不做缺失增强**的主干（`mat_q3_noaug`），
    理由是解释结果不含「对零输入的鲁棒性伪迹」，且切换主干无指标收益（已 3 种子验证）。
-4. **方法论纪律**：728 条验证集上 1~2 pp 的差异基本是噪声（种子间 Corr 标准差约 0.9~1.2 pp）。
+4. **方法论纪律**：728 条验证集上 1 至 2 pp 的差异基本是噪声（种子间 Corr 标准差约 0.9 至 1.2 pp）。
    本项目两次出现单种子结论被多种子推翻，**判赢门槛为 Δ ≥ 1.5× 参照组种子标准差**。
-5. **附件3 预测有两套，勿混**：冻特征主干口径为正 13 / 中 12 / 负 5（`output/q2/q2_predictions.csv`）；
-   **最终推荐口径为正 17 / 中 9 / 负 4**（`output/q2/t18_final_a3_predictions.csv`）。
+5. **附件3 预测有两套，勿混**：冻特征主干模型为正 13 / 中 12 / 负 5（`output/q2/q2_predictions.csv`）；
+   **最终推荐方案为正 17 / 中 9 / 负 4**（`output/q2/t18_final_a3_predictions.csv`）。
 6. **类别分布更正**：实测训练集 Neg 967 / Neu 758 / Pos 1670，验证集 Neg 206。
    早期文档中「Negative 仅 18/728」的说法**是错的**，引用时须更正为 206/728。
 
