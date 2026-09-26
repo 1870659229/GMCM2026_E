@@ -1,0 +1,7 @@
+﻿dataset,group_key,polarity,polarity_cn,n,contrib_text,ci_low_text,ci_high_text,contrib_audio,ci_low_audio,ci_high_audio,contrib_vision,ci_low_vision,ci_high_vision,main_modality_share
+valid150_true,polarity,Negative,负向,42,0.9105,0.893,0.9255,0.0199,0.0157,0.0245,0.0695,0.056,0.0849,{'text': 1.0}
+valid150_true,polarity,Neutral,中性,38,0.8647,0.8393,0.887,0.0275,0.0212,0.0347,0.1078,0.0871,0.1312,{'text': 1.0}
+valid150_true,polarity,Positive,正向,70,0.8388,0.8129,0.8636,0.0239,0.0207,0.0274,0.1372,0.1119,0.1636,"{'text': 0.971, 'vision': 0.029}"
+a4_20_pred,polarity,Negative,负向,9,0.8815,0.8007,0.9466,0.018,0.0125,0.0253,0.1005,0.0428,0.1742,{'text': 1.0}
+a4_20_pred,polarity,Neutral,中性,3,0.8915,0.8497,0.9512,0.0323,0.0239,0.0488,0.0762,0.0,0.1264,{'text': 1.0}
+a4_20_pred,polarity,Positive,正向,8,0.8367,0.7897,0.8893,0.0209,0.0148,0.0275,0.1424,0.0892,0.191,{'text': 1.0}

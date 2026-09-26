@@ -1,0 +1,33 @@
+{
+  "n_samples": 20,
+  "n_audio_items": 89,
+  "n_vision_items": 547,
+  "top_au": [
+    [
+      "AU15_r",
+      40
+    ],
+    [
+      "AU26_r",
+      36
+    ],
+    [
+      "AU25_r",
+      35
+    ],
+    [
+      "AU01_r",
+      33
+    ],
+    [
+      "AU17_r",
+      31
+    ]
+  ],
+  "audio_dims": [
+    "F0semitoneFrom27.5Hz_sma3nz",
+    "Loudness_sma3",
+    "HNRdBACF_sma3nz"
+  ],
+  "z_threshold": 0.5
+}

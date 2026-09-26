@@ -1,0 +1,41 @@
+{
+  "n_samples": 18,
+  "n_evidence_words": 89,
+  "n_evidence_content": 65,
+  "n_background_content": 160,
+  "n_sentiment_hits": 3,
+  "sentiment_hit_words": [
+    "hate",
+    "terrible"
+  ],
+  "enrichment_tests": [
+    {
+      "pos_class": "名词",
+      "evidence_share": 0.5538,
+      "background_share": 0.4875,
+      "enrichment": 1.136,
+      "fisher_p": 0.38143
+    },
+    {
+      "pos_class": "动词",
+      "evidence_share": 0.1846,
+      "background_share": 0.2375,
+      "enrichment": 0.777,
+      "fisher_p": 0.47991
+    },
+    {
+      "pos_class": "形容词",
+      "evidence_share": 0.1077,
+      "background_share": 0.1,
+      "enrichment": 1.077,
+      "fisher_p": 0.81328
+    },
+    {
+      "pos_class": "副词",
+      "evidence_share": 0.0615,
+      "background_share": 0.0688,
+      "enrichment": 0.895,
+      "fisher_p": 1.0
+    }
+  ]
+}

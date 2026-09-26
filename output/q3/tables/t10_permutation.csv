@@ -1,0 +1,7 @@
+﻿dataset,modality,p_perm,n
+valid150_true,text,0.0018,150
+valid150_true,audio,0.0848,150
+valid150_true,vision,0.0016,150
+a4_20_pred,text,0.6319,20
+a4_20_pred,audio,0.0792,20
+a4_20_pred,vision,0.5093,20

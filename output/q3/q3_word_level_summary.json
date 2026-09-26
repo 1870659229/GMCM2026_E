@@ -5,10 +5,10 @@
   "aggregation": "max-pooling over subword tokens per whitespace word",
   "lexicon_old_tokenlevel": {
     "n_samples": 20,
-    "pooled_overlap_all": 0.0714,
-    "content_word_overlap": 0.0676,
-    "mean_content_overlap": 0.0658,
-    "n_content_words": 74
+    "pooled_overlap_all": 0.051,
+    "content_word_overlap": 0.0417,
+    "mean_content_overlap": 0.0392,
+    "n_content_words": 72
   },
   "lexicon_new_wordlevel": {
     "n_samples": 18,
@@ -19,10 +19,10 @@
   },
   "lexicon_new_wordlevel_content_filtered": {
     "n_samples": 18,
-    "pooled_overlap_all": 0.0682,
-    "content_word_overlap": 0.0465,
+    "pooled_overlap_all": 0.0795,
+    "content_word_overlap": 0.0471,
     "mean_content_overlap": 0.05,
-    "n_content_words": 86
+    "n_content_words": 85
   },
-  "improvement_content_word_overlap": -0.0211
+  "improvement_content_word_overlap": 0.0054
 }

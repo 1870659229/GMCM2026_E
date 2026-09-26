@@ -248,10 +248,15 @@ def _normalize(values: List[float]) -> List[float]:
 
 # ---------------------------------------------------------------- 便捷入口
 def load_trunk(ckpt: Path | None = None, device: str | None = None) -> MAT:
-    """加载主干权重（缺省用 Q2 全量档 mat_full.pt）。"""
+    """加载 Q3 主干权重（缺省 = 对照主干 `mat_q3_noaug.pt`，与 Q3_HANDOFF_GUIDE 口径一致）。
+
+    2026-09-25 口径更正：此前缺省返回 `mat_full.pt`（含缺失增强），导致 t3/t4/t7 的
+    解释卡与扰动验证实际用了 Q2 主干；现统一为无缺失增强主干（解释不含对零输入的
+    鲁棒性伪迹）。如需 Q2 主干请显式传 `C.FULL_CKPT`。
+    """
     dev = torch.device(device or C.DEVICE)
     model = MAT()
-    model.load_state_dict(torch.load(ckpt or C.FULL_CKPT, map_location=dev))
+    model.load_state_dict(torch.load(ckpt or C.Q3_NOAUG_CKPT, map_location=dev))
     return model.to(dev).eval()
 
 
