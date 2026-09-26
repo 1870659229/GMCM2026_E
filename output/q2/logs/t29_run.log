@@ -1,0 +1,17 @@
+2026-09-25 12:06:30,846 [INFO] 装载：{'G0': [42, 43, 44], 'G1': [42, 43, 44], 'G2': [42, 43, 44], 'G3': [42, 43, 44], 'G4': [42, 43, 44], 'IMP_zero': [42, 43, 44], 'IMP_mean': [42, 43, 44], 'IMP_linear': [42, 43, 44], 'CAP_64L1': [42, 43, 44], 'CAP_128L1': [42, 43, 44], 'CAP_256L2': [42, 43, 44]}
+2026-09-25 12:06:44,386 [INFO] 判赢表：
+        contrast       contrast_cn  n_seeds  full_delta               full_ci  full_sig  r70_delta                r70_ci  r70_sig  seed_sd  win_full  win_r70
+ E_missing_embed            缺失嵌入 E        3    0.005672    [-0.008, 0.019893]     False   0.008281 [-0.005328, 0.021626]    False 0.007466     False    False
+ C_mask_training            掩码训练 C        3   -0.002269 [-0.019959, 0.016136]     False  -0.002971 [-0.022535, 0.017031]    False 0.003243     False    False
+  G_dynamic_gate            动态门控 G        3   -0.011260 [-0.026488, 0.004495]     False  -0.003656 [-0.023425, 0.015434]    False 0.008860     False    False
+       CxG_joint        完整主干 (C×G)        3   -0.009107 [-0.026336, 0.006941]     False  -0.009170 [-0.027889, 0.009284]    False 0.008594     False    False
+       C_given_G     掩码训练 C（在门控之上）        3    0.002153  [-0.010202, 0.01341]     False  -0.005514 [-0.016896, 0.006023]    False 0.014166     False    False
+  vs_impute_zero       完整主干 vs 零填充        3    0.023363  [0.005205, 0.041479]      True   0.040611  [0.021313, 0.060216]     True 0.017401     False     True
+  vs_impute_mean      完整主干 vs 均值补全        3    0.086994  [0.046307, 0.128546]      True   0.039555   [0.004855, 0.07431]     True 0.013878      True     True
+vs_impute_linear      完整主干 vs 线性插值        3    0.079648  [0.040934, 0.119981]      True   0.032209  [-4.9e-05, 0.064437]    False 0.011193      True     True
+          cap_up 升档 256×2 层（vs 现役）        3    0.010979 [-0.005304, 0.026759]     False   0.013910 [-0.004525, 0.031789]    False 0.015400     False    False
+        cap_down   现役 vs 降档 64×1 层        3   -0.003385 [-0.018469, 0.011884]     False   0.003663  [-0.013966, 0.02199]    False 0.023667     False    False
+2026-09-25 12:06:45,079 [INFO] 汇总 → d:\py_project\GMCM2026_E\output\q2\t29_module_ablation_stats.json
+[figure] fig_q2_module_ablation.png｜画布 5.51 in｜印刷字号≈8.9 pt（版心 5.77 in）｜OK
+[figure] fig_q2_imputation_baseline.png｜画布 5.51 in｜印刷字号≈8.9 pt（版心 5.77 in）｜OK
+[figure] fig_q2_capacity.png｜画布 5.51 in｜印刷字号≈8.9 pt（版心 5.77 in）｜OK

@@ -1,0 +1,11 @@
+2026-09-25 11:07:49,434 [INFO] 装载：{'G0': [42, 43, 44], 'G1': [42, 43, 44], 'G2': [42, 43, 44], 'G3': [42, 43, 44], 'G4': [42]}
+2026-09-25 11:07:55,124 [INFO] 判赢表：
+       contrast contrast_cn  n_seeds  full_delta               full_ci  full_sig  r70_delta                r70_ci  r70_sig  seed_sd  win_full  win_r70
+E_missing_embed      缺失嵌入 E        3    0.005672    [-0.008, 0.019893]     False   0.008281 [-0.005328, 0.021626]    False 0.007466     False    False
+C_mask_training      掩码训练 C        3   -0.002269 [-0.019959, 0.016136]     False  -0.002971 [-0.022535, 0.017031]    False 0.003243     False    False
+ G_dynamic_gate      动态门控 G        3   -0.011260 [-0.026488, 0.004495]     False  -0.003656 [-0.023425, 0.015434]    False 0.008860     False    False
+      CxG_joint  完整主干 (C×G)        1   -0.014922 [-0.041467, 0.008617]     False  -0.026124 [-0.058647, 0.002732]    False 0.000000     False    False
+2026-09-25 11:07:55,802 [INFO] 汇总 → d:\py_project\GMCM2026_E\output\q2\t29_module_ablation_stats.json
+[figure] fig_q2_module_ablation.png｜画布 5.51 in｜印刷字号≈8.9 pt（版心 5.77 in）｜OK
+[lint]   轴0 文字重叠：'缺失率 r（含文本缺失的 4 个' ↔ '-0.04'
+[figure] fig_q2_imputation_baseline.png｜画布 5.52 in｜印刷字号≈8.9 pt（版心 5.77 in）｜OK

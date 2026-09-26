@@ -1,0 +1,67 @@
+2026-09-25 10:52:21,381 [INFO] 种子=43｜条件数=38｜输出目录=t28_module_seeds｜权重落盘=True
+D:\py_project\GMCM2026_E\code\q2\t2_mat.py:55: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+2026-09-25 10:52:47,412 [INFO] epoch 1/30 loss=1.2215 | valid acc=0.5797 f1=0.4300 mae=0.6463 pearson=0.6042 | 23.9s
+2026-09-25 10:53:10,555 [INFO] epoch 2/30 loss=1.0300 | valid acc=0.5742 f1=0.5159 mae=0.6065 pearson=0.6327 | 23.1s
+2026-09-25 10:53:32,794 [INFO] epoch 3/30 loss=0.9816 | valid acc=0.6154 f1=0.5611 mae=0.5783 pearson=0.6446 | 22.2s
+2026-09-25 10:53:53,247 [INFO] epoch 4/30 loss=0.9142 | valid acc=0.6236 f1=0.6037 mae=0.5948 pearson=0.6479 | 20.4s
+2026-09-25 10:54:16,957 [INFO] epoch 5/30 loss=0.8704 | valid acc=0.6277 f1=0.6006 mae=0.5721 pearson=0.6505 | 23.7s
+2026-09-25 10:54:34,640 [INFO] epoch 6/30 loss=0.8044 | valid acc=0.6140 f1=0.5696 mae=0.6128 pearson=0.6262 | 17.7s
+2026-09-25 10:54:51,685 [INFO] epoch 7/30 loss=0.7538 | valid acc=0.6085 f1=0.5677 mae=0.6221 pearson=0.6349 | 17.0s
+2026-09-25 10:55:08,839 [INFO] epoch 8/30 loss=0.7036 | valid acc=0.5907 f1=0.5840 mae=0.6005 pearson=0.6279 | 17.2s
+2026-09-25 10:55:26,178 [INFO] epoch 9/30 loss=0.6693 | valid acc=0.6030 f1=0.5967 mae=0.6030 pearson=0.6153 | 17.3s
+2026-09-25 10:55:43,383 [INFO] epoch 10/30 loss=0.6169 | valid acc=0.6126 f1=0.5807 mae=0.6518 pearson=0.6083 | 17.2s
+2026-09-25 10:56:00,750 [INFO] epoch 11/30 loss=0.5883 | valid acc=0.6030 f1=0.5854 mae=0.6291 pearson=0.6053 | 17.4s
+2026-09-25 10:56:18,310 [INFO] epoch 12/30 loss=0.5220 | valid acc=0.5907 f1=0.5644 mae=0.6277 pearson=0.6036 | 17.6s
+2026-09-25 10:56:35,925 [INFO] epoch 13/30 loss=0.4918 | valid acc=0.6016 f1=0.5669 mae=0.6820 pearson=0.5647 | 17.6s
+2026-09-25 10:56:35,925 [INFO] 早停：第 13 轮起连续 8 轮无提升（最优在第 5 轮）
+2026-09-25 10:56:35,944 [INFO] [G0 s43] 训练完成：最优第 5 轮 acc=0.6277（253.8s）
+2026-09-25 10:56:57,480 [INFO] [G0 s43] 网格完成 38 条件（21.5s）→ G0_s43.csv
+D:\py_project\GMCM2026_E\code\q2\t2_mat.py:55: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+2026-09-25 10:57:14,741 [INFO] epoch 1/30 loss=1.2342 | valid acc=0.5893 f1=0.4423 mae=0.6466 pearson=0.5972 | 17.2s
+2026-09-25 10:57:31,474 [INFO] epoch 2/30 loss=1.0491 | valid acc=0.5453 f1=0.4591 mae=0.6648 pearson=0.6280 | 16.7s
+2026-09-25 10:57:48,616 [INFO] epoch 3/30 loss=0.9825 | valid acc=0.6360 f1=0.5910 mae=0.5729 pearson=0.6565 | 17.1s
+2026-09-25 10:58:05,435 [INFO] epoch 4/30 loss=0.9278 | valid acc=0.5920 f1=0.5198 mae=0.6091 pearson=0.6498 | 16.8s
+2026-09-25 10:58:22,413 [INFO] epoch 5/30 loss=0.8631 | valid acc=0.6360 f1=0.6184 mae=0.5939 pearson=0.6499 | 17.0s
+2026-09-25 10:58:39,225 [INFO] epoch 6/30 loss=0.8034 | valid acc=0.6195 f1=0.5639 mae=0.6328 pearson=0.6205 | 16.8s
+2026-09-25 10:58:56,134 [INFO] epoch 7/30 loss=0.7558 | valid acc=0.6346 f1=0.6056 mae=0.6072 pearson=0.6391 | 16.9s
+2026-09-25 10:59:13,718 [INFO] epoch 8/30 loss=0.7061 | valid acc=0.5934 f1=0.5832 mae=0.6104 pearson=0.6078 | 17.6s
+2026-09-25 10:59:31,623 [INFO] epoch 9/30 loss=0.6670 | valid acc=0.6113 f1=0.5965 mae=0.6031 pearson=0.6299 | 17.9s
+2026-09-25 10:59:49,631 [INFO] epoch 10/30 loss=0.6553 | valid acc=0.6071 f1=0.5823 mae=0.6216 pearson=0.5899 | 18.0s
+2026-09-25 11:00:06,800 [INFO] epoch 11/30 loss=0.6296 | valid acc=0.5687 f1=0.5738 mae=0.6455 pearson=0.5980 | 17.2s
+2026-09-25 11:00:06,801 [INFO] 早停：第 11 轮起连续 8 轮无提升（最优在第 3 轮）
+2026-09-25 11:00:06,814 [INFO] [G1 s43] 训练完成：最优第 3 轮 acc=0.6360（189.3s）
+2026-09-25 11:00:28,905 [INFO] [G1 s43] 网格完成 38 条件（22.1s）→ G1_s43.csv
+2026-09-25 11:00:46,458 [INFO] epoch 1/30 loss=1.2360 | valid acc=0.5879 f1=0.4404 mae=0.6519 pearson=0.5950 | 17.5s
+2026-09-25 11:01:04,098 [INFO] epoch 2/30 loss=1.0320 | valid acc=0.5989 f1=0.5462 mae=0.6260 pearson=0.6599 | 17.6s
+2026-09-25 11:01:21,580 [INFO] epoch 3/30 loss=0.9438 | valid acc=0.6305 f1=0.5710 mae=0.6649 pearson=0.6589 | 17.5s
+2026-09-25 11:01:39,323 [INFO] epoch 4/30 loss=0.8938 | valid acc=0.6360 f1=0.5907 mae=0.5870 pearson=0.6568 | 17.7s
+2026-09-25 11:01:56,940 [INFO] epoch 5/30 loss=0.8422 | valid acc=0.6209 f1=0.6112 mae=0.5971 pearson=0.6512 | 17.6s
+2026-09-25 11:02:14,224 [INFO] epoch 6/30 loss=0.8109 | valid acc=0.5989 f1=0.5757 mae=0.5892 pearson=0.6405 | 17.3s
+2026-09-25 11:02:30,974 [INFO] epoch 7/30 loss=0.7622 | valid acc=0.6291 f1=0.5872 mae=0.6284 pearson=0.6347 | 16.7s
+2026-09-25 11:02:48,150 [INFO] epoch 8/30 loss=0.7380 | valid acc=0.6168 f1=0.6047 mae=0.6173 pearson=0.6259 | 17.2s
+2026-09-25 11:03:05,298 [INFO] epoch 9/30 loss=0.6665 | valid acc=0.6113 f1=0.6019 mae=0.6369 pearson=0.6200 | 17.1s
+2026-09-25 11:03:22,827 [INFO] epoch 10/30 loss=0.6309 | valid acc=0.6236 f1=0.6009 mae=0.6842 pearson=0.6126 | 17.5s
+2026-09-25 11:03:40,754 [INFO] epoch 11/30 loss=0.5896 | valid acc=0.6044 f1=0.5795 mae=0.6208 pearson=0.6173 | 17.9s
+2026-09-25 11:03:58,300 [INFO] epoch 12/30 loss=0.5570 | valid acc=0.5962 f1=0.5713 mae=0.6844 pearson=0.5811 | 17.5s
+2026-09-25 11:03:58,300 [INFO] 早停：第 12 轮起连续 8 轮无提升（最优在第 4 轮）
+2026-09-25 11:03:58,316 [INFO] [G2 s43] 训练完成：最优第 4 轮 acc=0.6360（209.4s）
+2026-09-25 11:04:20,048 [INFO] [G2 s43] 网格完成 38 条件（21.7s）→ G2_s43.csv
+2026-09-25 11:04:20,086 [INFO] [G3 s43] 复用权重 mat_q3_noaug_s43.pt
+2026-09-25 11:04:43,826 [INFO] [G3 s43] 网格完成 38 条件（23.7s）→ G3_s43.csv
+2026-09-25 11:05:04,959 [INFO] epoch 1/30 loss=1.2343 | valid acc=0.5879 f1=0.4410 mae=0.6474 pearson=0.5965 | 21.1s
+2026-09-25 11:05:22,372 [INFO] epoch 2/30 loss=1.0334 | valid acc=0.6113 f1=0.5598 mae=0.6200 pearson=0.6577 | 17.4s
+2026-09-25 11:05:42,961 [INFO] epoch 3/30 loss=0.9442 | valid acc=0.6223 f1=0.5560 mae=0.6941 pearson=0.6572 | 20.6s
+2026-09-25 11:06:03,895 [INFO] epoch 4/30 loss=0.8813 | valid acc=0.6113 f1=0.5599 mae=0.5889 pearson=0.6404 | 20.9s
+2026-09-25 11:06:21,127 [INFO] epoch 5/30 loss=0.8448 | valid acc=0.6140 f1=0.6104 mae=0.5745 pearson=0.6485 | 17.2s
+2026-09-25 11:06:38,730 [INFO] epoch 6/30 loss=0.8174 | valid acc=0.6140 f1=0.5846 mae=0.6155 pearson=0.6284 | 17.6s
+2026-09-25 11:06:56,154 [INFO] epoch 7/30 loss=0.7562 | valid acc=0.6209 f1=0.5742 mae=0.6483 pearson=0.6251 | 17.4s
+2026-09-25 11:07:13,894 [INFO] epoch 8/30 loss=0.7421 | valid acc=0.5893 f1=0.5678 mae=0.6166 pearson=0.6190 | 17.7s
+2026-09-25 11:07:31,382 [INFO] epoch 9/30 loss=0.6736 | valid acc=0.6030 f1=0.5932 mae=0.6335 pearson=0.6136 | 17.5s
+2026-09-25 11:07:49,278 [INFO] epoch 10/30 loss=0.6389 | valid acc=0.6085 f1=0.5968 mae=0.6318 pearson=0.6176 | 17.9s
+2026-09-25 11:08:06,944 [INFO] epoch 11/30 loss=0.5876 | valid acc=0.6099 f1=0.5784 mae=0.6592 pearson=0.6146 | 17.7s
+2026-09-25 11:08:06,944 [INFO] 早停：第 11 轮起连续 8 轮无提升（最优在第 3 轮）
+2026-09-25 11:08:06,962 [INFO] [G4 s43] 训练完成：最优第 3 轮 acc=0.6223（203.1s）
+2026-09-25 11:08:25,757 [INFO] [G4 s43] 网格完成 38 条件（18.8s）→ G4_s43.csv
+2026-09-25 11:08:25,765 [INFO] 元信息 → d:\py_project\GMCM2026_E\output\q2\t28_module_seeds\meta_s43.json

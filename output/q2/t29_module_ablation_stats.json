@@ -1,0 +1,432 @@
+{
+  "n_seeds": {
+    "G0": 3,
+    "G1": 3,
+    "G2": 3,
+    "G3": 3,
+    "G4": 3,
+    "IMP_zero": 3,
+    "IMP_mean": 3,
+    "IMP_linear": 3,
+    "CAP_64L1": 3,
+    "CAP_128L1": 3,
+    "CAP_256L2": 3
+  },
+  "non_degenerate_combos": [
+    "T",
+    "TA",
+    "TV",
+    "TAV"
+  ],
+  "ratios": [
+    0.1,
+    0.3,
+    0.5,
+    0.7
+  ],
+  "n_boot": 2000,
+  "winning_criteria": [
+    {
+      "contrast": "E_missing_embed",
+      "contrast_cn": "缺失嵌入 E",
+      "n_seeds": 3,
+      "full_delta": 0.005672,
+      "full_ci": [
+        -0.008,
+        0.019893
+      ],
+      "full_sig": false,
+      "r70_delta": 0.008281,
+      "r70_ci": [
+        -0.005328,
+        0.021626
+      ],
+      "r70_sig": false,
+      "seed_sd": 0.007466,
+      "win_full": false,
+      "win_r70": false
+    },
+    {
+      "contrast": "C_mask_training",
+      "contrast_cn": "掩码训练 C",
+      "n_seeds": 3,
+      "full_delta": -0.002269,
+      "full_ci": [
+        -0.019959,
+        0.016136
+      ],
+      "full_sig": false,
+      "r70_delta": -0.002971,
+      "r70_ci": [
+        -0.022535,
+        0.017031
+      ],
+      "r70_sig": false,
+      "seed_sd": 0.003243,
+      "win_full": false,
+      "win_r70": false
+    },
+    {
+      "contrast": "G_dynamic_gate",
+      "contrast_cn": "动态门控 G",
+      "n_seeds": 3,
+      "full_delta": -0.01126,
+      "full_ci": [
+        -0.026488,
+        0.004495
+      ],
+      "full_sig": false,
+      "r70_delta": -0.003656,
+      "r70_ci": [
+        -0.023425,
+        0.015434
+      ],
+      "r70_sig": false,
+      "seed_sd": 0.00886,
+      "win_full": false,
+      "win_r70": false
+    },
+    {
+      "contrast": "CxG_joint",
+      "contrast_cn": "完整主干 (C×G)",
+      "n_seeds": 3,
+      "full_delta": -0.009107,
+      "full_ci": [
+        -0.026336,
+        0.006941
+      ],
+      "full_sig": false,
+      "r70_delta": -0.00917,
+      "r70_ci": [
+        -0.027889,
+        0.009284
+      ],
+      "r70_sig": false,
+      "seed_sd": 0.008594,
+      "win_full": false,
+      "win_r70": false
+    },
+    {
+      "contrast": "C_given_G",
+      "contrast_cn": "掩码训练 C（在门控之上）",
+      "n_seeds": 3,
+      "full_delta": 0.002153,
+      "full_ci": [
+        -0.010202,
+        0.01341
+      ],
+      "full_sig": false,
+      "r70_delta": -0.005514,
+      "r70_ci": [
+        -0.016896,
+        0.006023
+      ],
+      "r70_sig": false,
+      "seed_sd": 0.014166,
+      "win_full": false,
+      "win_r70": false
+    },
+    {
+      "contrast": "vs_impute_zero",
+      "contrast_cn": "完整主干 vs 零填充",
+      "n_seeds": 3,
+      "full_delta": 0.023363,
+      "full_ci": [
+        0.005205,
+        0.041479
+      ],
+      "full_sig": true,
+      "r70_delta": 0.040611,
+      "r70_ci": [
+        0.021313,
+        0.060216
+      ],
+      "r70_sig": true,
+      "seed_sd": 0.017401,
+      "win_full": false,
+      "win_r70": true
+    },
+    {
+      "contrast": "vs_impute_mean",
+      "contrast_cn": "完整主干 vs 均值补全",
+      "n_seeds": 3,
+      "full_delta": 0.086994,
+      "full_ci": [
+        0.046307,
+        0.128546
+      ],
+      "full_sig": true,
+      "r70_delta": 0.039555,
+      "r70_ci": [
+        0.004855,
+        0.07431
+      ],
+      "r70_sig": true,
+      "seed_sd": 0.013878,
+      "win_full": true,
+      "win_r70": true
+    },
+    {
+      "contrast": "vs_impute_linear",
+      "contrast_cn": "完整主干 vs 线性插值",
+      "n_seeds": 3,
+      "full_delta": 0.079648,
+      "full_ci": [
+        0.040934,
+        0.119981
+      ],
+      "full_sig": true,
+      "r70_delta": 0.032209,
+      "r70_ci": [
+        -4.9e-05,
+        0.064437
+      ],
+      "r70_sig": false,
+      "seed_sd": 0.011193,
+      "win_full": true,
+      "win_r70": true
+    },
+    {
+      "contrast": "cap_up",
+      "contrast_cn": "升档 256×2 层（vs 现役）",
+      "n_seeds": 3,
+      "full_delta": 0.010979,
+      "full_ci": [
+        -0.005304,
+        0.026759
+      ],
+      "full_sig": false,
+      "r70_delta": 0.01391,
+      "r70_ci": [
+        -0.004525,
+        0.031789
+      ],
+      "r70_sig": false,
+      "seed_sd": 0.0154,
+      "win_full": false,
+      "win_r70": false
+    },
+    {
+      "contrast": "cap_down",
+      "contrast_cn": "现役 vs 降档 64×1 层",
+      "n_seeds": 3,
+      "full_delta": -0.003385,
+      "full_ci": [
+        -0.018469,
+        0.011884
+      ],
+      "full_sig": false,
+      "r70_delta": 0.003663,
+      "r70_ci": [
+        -0.013966,
+        0.02199
+      ],
+      "r70_sig": false,
+      "seed_sd": 0.023667,
+      "win_full": false,
+      "win_r70": false
+    }
+  ],
+  "headline_r70": [
+    {
+      "contrast": "E_missing_embed",
+      "contrast_cn": "缺失嵌入 E",
+      "n_seeds": 3,
+      "full_delta": 0.005672,
+      "full_ci": [
+        -0.008,
+        0.019893
+      ],
+      "full_sig": false,
+      "r70_delta": 0.008281,
+      "r70_ci": [
+        -0.005328,
+        0.021626
+      ],
+      "r70_sig": false,
+      "seed_sd": 0.007466,
+      "win_full": false,
+      "win_r70": false
+    },
+    {
+      "contrast": "C_mask_training",
+      "contrast_cn": "掩码训练 C",
+      "n_seeds": 3,
+      "full_delta": -0.002269,
+      "full_ci": [
+        -0.019959,
+        0.016136
+      ],
+      "full_sig": false,
+      "r70_delta": -0.002971,
+      "r70_ci": [
+        -0.022535,
+        0.017031
+      ],
+      "r70_sig": false,
+      "seed_sd": 0.003243,
+      "win_full": false,
+      "win_r70": false
+    },
+    {
+      "contrast": "G_dynamic_gate",
+      "contrast_cn": "动态门控 G",
+      "n_seeds": 3,
+      "full_delta": -0.01126,
+      "full_ci": [
+        -0.026488,
+        0.004495
+      ],
+      "full_sig": false,
+      "r70_delta": -0.003656,
+      "r70_ci": [
+        -0.023425,
+        0.015434
+      ],
+      "r70_sig": false,
+      "seed_sd": 0.00886,
+      "win_full": false,
+      "win_r70": false
+    },
+    {
+      "contrast": "CxG_joint",
+      "contrast_cn": "完整主干 (C×G)",
+      "n_seeds": 3,
+      "full_delta": -0.009107,
+      "full_ci": [
+        -0.026336,
+        0.006941
+      ],
+      "full_sig": false,
+      "r70_delta": -0.00917,
+      "r70_ci": [
+        -0.027889,
+        0.009284
+      ],
+      "r70_sig": false,
+      "seed_sd": 0.008594,
+      "win_full": false,
+      "win_r70": false
+    },
+    {
+      "contrast": "C_given_G",
+      "contrast_cn": "掩码训练 C（在门控之上）",
+      "n_seeds": 3,
+      "full_delta": 0.002153,
+      "full_ci": [
+        -0.010202,
+        0.01341
+      ],
+      "full_sig": false,
+      "r70_delta": -0.005514,
+      "r70_ci": [
+        -0.016896,
+        0.006023
+      ],
+      "r70_sig": false,
+      "seed_sd": 0.014166,
+      "win_full": false,
+      "win_r70": false
+    },
+    {
+      "contrast": "vs_impute_zero",
+      "contrast_cn": "完整主干 vs 零填充",
+      "n_seeds": 3,
+      "full_delta": 0.023363,
+      "full_ci": [
+        0.005205,
+        0.041479
+      ],
+      "full_sig": true,
+      "r70_delta": 0.040611,
+      "r70_ci": [
+        0.021313,
+        0.060216
+      ],
+      "r70_sig": true,
+      "seed_sd": 0.017401,
+      "win_full": false,
+      "win_r70": true
+    },
+    {
+      "contrast": "vs_impute_mean",
+      "contrast_cn": "完整主干 vs 均值补全",
+      "n_seeds": 3,
+      "full_delta": 0.086994,
+      "full_ci": [
+        0.046307,
+        0.128546
+      ],
+      "full_sig": true,
+      "r70_delta": 0.039555,
+      "r70_ci": [
+        0.004855,
+        0.07431
+      ],
+      "r70_sig": true,
+      "seed_sd": 0.013878,
+      "win_full": true,
+      "win_r70": true
+    },
+    {
+      "contrast": "vs_impute_linear",
+      "contrast_cn": "完整主干 vs 线性插值",
+      "n_seeds": 3,
+      "full_delta": 0.079648,
+      "full_ci": [
+        0.040934,
+        0.119981
+      ],
+      "full_sig": true,
+      "r70_delta": 0.032209,
+      "r70_ci": [
+        -4.9e-05,
+        0.064437
+      ],
+      "r70_sig": false,
+      "seed_sd": 0.011193,
+      "win_full": true,
+      "win_r70": true
+    },
+    {
+      "contrast": "cap_up",
+      "contrast_cn": "升档 256×2 层（vs 现役）",
+      "n_seeds": 3,
+      "full_delta": 0.010979,
+      "full_ci": [
+        -0.005304,
+        0.026759
+      ],
+      "full_sig": false,
+      "r70_delta": 0.01391,
+      "r70_ci": [
+        -0.004525,
+        0.031789
+      ],
+      "r70_sig": false,
+      "seed_sd": 0.0154,
+      "win_full": false,
+      "win_r70": false
+    },
+    {
+      "contrast": "cap_down",
+      "contrast_cn": "现役 vs 降档 64×1 层",
+      "n_seeds": 3,
+      "full_delta": -0.003385,
+      "full_ci": [
+        -0.018469,
+        0.011884
+      ],
+      "full_sig": false,
+      "r70_delta": 0.003663,
+      "r70_ci": [
+        -0.013966,
+        0.02199
+      ],
+      "r70_sig": false,
+      "seed_sd": 0.023667,
+      "win_full": false,
+      "win_r70": false
+    }
+  ]
+}

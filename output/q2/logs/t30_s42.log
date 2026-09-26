@@ -1,0 +1,46 @@
+2026-09-25 11:09:41,959 [INFO] 种子=42｜臂=['IMP_linear', 'IMP_mean', 'IMP_zero']｜条件数=38｜输出=t30_imputation
+D:\py_project\GMCM2026_E\code\q2\t2_mat.py:55: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+2026-09-25 11:10:04,556 [INFO] epoch 1/30 loss=1.2004 | valid acc=0.5907 pearson=0.6010
+2026-09-25 11:10:26,224 [INFO] epoch 2/30 loss=1.0247 | valid acc=0.6415 pearson=0.6420
+2026-09-25 11:10:46,585 [INFO] epoch 3/30 loss=0.9293 | valid acc=0.6016 pearson=0.6514
+2026-09-25 11:11:07,940 [INFO] epoch 4/30 loss=0.8791 | valid acc=0.6360 pearson=0.6566
+2026-09-25 11:11:28,349 [INFO] epoch 5/30 loss=0.8399 | valid acc=0.6223 pearson=0.6492
+2026-09-25 11:11:49,336 [INFO] epoch 6/30 loss=0.7986 | valid acc=0.6195 pearson=0.6269
+2026-09-25 11:12:11,138 [INFO] epoch 7/30 loss=0.7486 | valid acc=0.6113 pearson=0.6328
+2026-09-25 11:12:32,906 [INFO] epoch 8/30 loss=0.7022 | valid acc=0.6181 pearson=0.6270
+2026-09-25 11:12:54,913 [INFO] epoch 9/30 loss=0.6482 | valid acc=0.6044 pearson=0.6108
+2026-09-25 11:13:15,455 [INFO] epoch 10/30 loss=0.6112 | valid acc=0.6003 pearson=0.5986
+2026-09-25 11:13:15,456 [INFO] 早停：连续 8 轮无提升（最优在第 2 轮）
+2026-09-25 11:13:39,150 [INFO] [IMP_zero s42] 完成 38 条件 → IMP_zero_s42
+D:\py_project\GMCM2026_E\code\q2\t2_mat.py:55: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+2026-09-25 11:14:01,076 [INFO] epoch 1/30 loss=1.2179 | valid acc=0.5714 pearson=0.5636
+2026-09-25 11:14:23,097 [INFO] epoch 2/30 loss=1.0283 | valid acc=0.5865 pearson=0.5871
+2026-09-25 11:14:44,589 [INFO] epoch 3/30 loss=0.9346 | valid acc=0.5398 pearson=0.5772
+2026-09-25 11:15:05,572 [INFO] epoch 4/30 loss=0.8954 | valid acc=0.5838 pearson=0.5811
+2026-09-25 11:15:26,485 [INFO] epoch 5/30 loss=0.8585 | valid acc=0.5948 pearson=0.5730
+2026-09-25 11:15:47,517 [INFO] epoch 6/30 loss=0.8071 | valid acc=0.5234 pearson=0.5440
+2026-09-25 11:16:08,213 [INFO] epoch 7/30 loss=0.7560 | valid acc=0.5604 pearson=0.5413
+2026-09-25 11:16:32,354 [INFO] epoch 8/30 loss=0.7089 | valid acc=0.5495 pearson=0.4987
+2026-09-25 11:16:54,225 [INFO] epoch 9/30 loss=0.6688 | valid acc=0.5687 pearson=0.5227
+2026-09-25 11:17:15,957 [INFO] epoch 10/30 loss=0.6178 | valid acc=0.5536 pearson=0.5039
+2026-09-25 11:17:38,549 [INFO] epoch 11/30 loss=0.5883 | valid acc=0.5137 pearson=0.5041
+2026-09-25 11:17:59,116 [INFO] epoch 12/30 loss=0.5465 | valid acc=0.5426 pearson=0.4759
+2026-09-25 11:18:20,113 [INFO] epoch 13/30 loss=0.5216 | valid acc=0.5151 pearson=0.4683
+2026-09-25 11:18:20,113 [INFO] 早停：连续 8 轮无提升（最优在第 5 轮）
+2026-09-25 11:18:45,438 [INFO] [IMP_mean s42] 完成 38 条件 → IMP_mean_s42
+2026-09-25 11:19:08,616 [INFO] epoch 1/30 loss=1.2176 | valid acc=0.5742 pearson=0.5663
+2026-09-25 11:19:29,699 [INFO] epoch 2/30 loss=1.0297 | valid acc=0.5755 pearson=0.5858
+2026-09-25 11:19:51,506 [INFO] epoch 3/30 loss=0.9364 | valid acc=0.5343 pearson=0.5830
+2026-09-25 11:20:11,826 [INFO] epoch 4/30 loss=0.8921 | valid acc=0.5797 pearson=0.5775
+2026-09-25 11:20:31,817 [INFO] epoch 5/30 loss=0.8460 | valid acc=0.5742 pearson=0.5715
+2026-09-25 11:20:51,956 [INFO] epoch 6/30 loss=0.8122 | valid acc=0.5495 pearson=0.5370
+2026-09-25 11:21:11,141 [INFO] epoch 7/30 loss=0.7648 | valid acc=0.5755 pearson=0.5448
+2026-09-25 11:21:30,466 [INFO] epoch 8/30 loss=0.7147 | valid acc=0.5508 pearson=0.5189
+2026-09-25 11:21:49,351 [INFO] epoch 9/30 loss=0.6608 | valid acc=0.5591 pearson=0.5247
+2026-09-25 11:22:08,646 [INFO] epoch 10/30 loss=0.6083 | valid acc=0.5508 pearson=0.5000
+2026-09-25 11:22:28,133 [INFO] epoch 11/30 loss=0.5933 | valid acc=0.5412 pearson=0.5186
+2026-09-25 11:22:47,491 [INFO] epoch 12/30 loss=0.5450 | valid acc=0.5508 pearson=0.5051
+2026-09-25 11:22:47,491 [INFO] 早停：连续 8 轮无提升（最优在第 4 轮）
+2026-09-25 11:23:14,105 [INFO] [IMP_linear s42] 完成 38 条件 → IMP_linear_s42

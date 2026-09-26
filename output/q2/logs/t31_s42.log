@@ -1,0 +1,39 @@
+2026-09-25 11:42:09,950 [INFO] 种子=42｜档位=['CAP_256L2', 'CAP_64L1']｜条件数=38｜输出=t31_capacity
+D:\py_project\GMCM2026_E\code\q2\t2_mat.py:55: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+2026-09-25 11:42:22,344 [INFO] epoch 1/30 loss=1.2251 | valid acc=0.5769 f1=0.4247 mae=0.6787 pearson=0.5884 | 10.6s
+2026-09-25 11:42:32,676 [INFO] epoch 2/30 loss=1.0659 | valid acc=0.5989 f1=0.4949 mae=0.6710 pearson=0.6083 | 10.3s
+2026-09-25 11:42:43,116 [INFO] epoch 3/30 loss=0.9811 | valid acc=0.6126 f1=0.5844 mae=0.6125 pearson=0.6488 | 10.4s
+2026-09-25 11:42:53,829 [INFO] epoch 4/30 loss=0.9325 | valid acc=0.6168 f1=0.5488 mae=0.6564 pearson=0.6605 | 10.7s
+2026-09-25 11:43:04,865 [INFO] epoch 5/30 loss=0.8926 | valid acc=0.6140 f1=0.5417 mae=0.6330 pearson=0.6552 | 11.0s
+2026-09-25 11:43:15,683 [INFO] epoch 6/30 loss=0.8594 | valid acc=0.6250 f1=0.6115 mae=0.5939 pearson=0.6539 | 10.8s
+2026-09-25 11:43:26,451 [INFO] epoch 7/30 loss=0.8245 | valid acc=0.6264 f1=0.6002 mae=0.5808 pearson=0.6494 | 10.8s
+2026-09-25 11:43:37,333 [INFO] epoch 8/30 loss=0.7921 | valid acc=0.6291 f1=0.5791 mae=0.6451 pearson=0.6503 | 10.9s
+2026-09-25 11:43:49,372 [INFO] epoch 9/30 loss=0.7693 | valid acc=0.6181 f1=0.5920 mae=0.6092 pearson=0.6152 | 12.0s
+2026-09-25 11:44:01,700 [INFO] epoch 10/30 loss=0.7341 | valid acc=0.6209 f1=0.5950 mae=0.6389 pearson=0.6173 | 12.3s
+2026-09-25 11:44:13,774 [INFO] epoch 11/30 loss=0.7043 | valid acc=0.6126 f1=0.5909 mae=0.6110 pearson=0.6362 | 12.1s
+2026-09-25 11:44:25,135 [INFO] epoch 12/30 loss=0.6554 | valid acc=0.5948 f1=0.5880 mae=0.6074 pearson=0.6281 | 11.4s
+2026-09-25 11:44:36,458 [INFO] epoch 13/30 loss=0.6352 | valid acc=0.5962 f1=0.5714 mae=0.6115 pearson=0.6079 | 11.3s
+2026-09-25 11:44:47,593 [INFO] epoch 14/30 loss=0.6116 | valid acc=0.6195 f1=0.6047 mae=0.6327 pearson=0.6199 | 11.1s
+2026-09-25 11:44:59,238 [INFO] epoch 15/30 loss=0.5706 | valid acc=0.6071 f1=0.5844 mae=0.6566 pearson=0.6152 | 11.6s
+2026-09-25 11:45:11,705 [INFO] epoch 16/30 loss=0.5434 | valid acc=0.6181 f1=0.5837 mae=0.6602 pearson=0.6045 | 12.5s
+2026-09-25 11:45:11,705 [INFO] 早停：第 16 轮起连续 8 轮无提升（最优在第 8 轮）
+2026-09-25 11:45:11,721 [INFO] [CAP_64L1 s42] 训练完成：最优第 8 轮 acc=0.6291（181.1s）
+2026-09-25 11:45:28,030 [INFO] [CAP_64L1 s42] 完成 38 条件 → CAP_64L1_s42
+D:\py_project\GMCM2026_E\code\q2\t2_mat.py:55: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+2026-09-25 11:46:43,200 [INFO] epoch 1/30 loss=1.1778 | valid acc=0.5549 f1=0.4023 mae=0.7918 pearson=0.5413 | 75.1s
+2026-09-25 11:47:58,131 [INFO] epoch 2/30 loss=1.0225 | valid acc=0.6277 f1=0.5495 mae=0.5685 pearson=0.6791 | 74.9s
+2026-09-25 11:49:18,466 [INFO] epoch 3/30 loss=0.9402 | valid acc=0.6099 f1=0.5885 mae=0.6025 pearson=0.6592 | 80.3s
+2026-09-25 11:50:32,872 [INFO] epoch 4/30 loss=0.8800 | valid acc=0.6332 f1=0.6014 mae=0.6560 pearson=0.6421 | 74.4s
+2026-09-25 11:51:44,035 [INFO] epoch 5/30 loss=0.8410 | valid acc=0.6099 f1=0.5073 mae=0.6430 pearson=0.6564 | 71.2s
+2026-09-25 11:52:55,920 [INFO] epoch 6/30 loss=0.7866 | valid acc=0.6223 f1=0.5632 mae=0.7389 pearson=0.6229 | 71.9s
+2026-09-25 11:54:07,719 [INFO] epoch 7/30 loss=0.7332 | valid acc=0.6195 f1=0.6037 mae=0.6143 pearson=0.6385 | 71.8s
+2026-09-25 11:55:20,826 [INFO] epoch 8/30 loss=0.6794 | valid acc=0.6030 f1=0.5463 mae=0.6829 pearson=0.6227 | 73.1s
+2026-09-25 11:56:32,512 [INFO] epoch 9/30 loss=0.6268 | valid acc=0.6016 f1=0.5855 mae=0.6124 pearson=0.6136 | 71.7s
+2026-09-25 11:57:47,422 [INFO] epoch 10/30 loss=0.5797 | valid acc=0.5907 f1=0.5565 mae=0.6001 pearson=0.6236 | 74.9s
+2026-09-25 11:59:01,182 [INFO] epoch 11/30 loss=0.5386 | valid acc=0.5879 f1=0.5523 mae=0.6976 pearson=0.6181 | 73.8s
+2026-09-25 12:00:13,859 [INFO] epoch 12/30 loss=0.4851 | valid acc=0.5549 f1=0.5489 mae=0.6143 pearson=0.6050 | 72.7s
+2026-09-25 12:00:13,860 [INFO] 早停：第 12 轮起连续 8 轮无提升（最优在第 4 轮）
+2026-09-25 12:00:13,902 [INFO] [CAP_256L2 s42] 训练完成：最优第 4 轮 acc=0.6332（885.8s）
+2026-09-25 12:02:12,497 [INFO] [CAP_256L2 s42] 完成 38 条件 → CAP_256L2_s42
