@@ -27,6 +27,12 @@ downloads/
 *.pkl
 output/q1/work/
 output/q2/cloud/*.tar.gz
+# 逐 run 逐样本产物（npz + csv，可复现，单目录 1.6 至 83 MB）
+output/q2/t28_module_seeds/
+output/q2/t30_imputation/
+output/q2/t31_capacity/
+# Q3 附件4 中间音频/转写（跑 t0/t2 可再生成，28 MB）
+output/q3/work/
 
 # ---------- 7. 可再生的打包产物（重新跑打包脚本即可生成） ----------
 *.zip
@@ -38,6 +44,11 @@ output/q2/t22_smoke/
 output/q2/variants_exp_smoke/
 output/q2/q2_smoke_predictions.csv
 output/q2/smoke_metrics.json
+output/q2/t28_smoke/
+output/q2/t30_smoke/
+output/q2/t31_smoke/
+# 打包时生成的清单快照（时间戳命名，随打包重生成）
+output/q*/handoff/CODE_OUTPUTS_MANIFEST_*.md
 
 # ---------- 9. 已废弃的旧版图备份与低分辨率预览（预览图不进提交包） ----------
 output/_backup_before_restyle/
@@ -56,12 +67,17 @@ venv/
 # ---------- 11. 编辑器 / IDE 本地配置 ----------
 .trae/
 .workbuddy/
+# 本地知识图谱工具产物（understand 生成，个人工具链）
+.understand-anything/
 .vscode/
 .idea/
 *.swp
 *.swo
 
-# ---------- 12. 系统与临时文件 ----------
+# ---------- 12. 临时备份（本轮改动前的图/表基线，用于 diff 验证，用完删除） ----------
+_bak_fig_legend/
+
+# ---------- 13. 系统与临时文件 ----------
 Thumbs.db
 Desktop.ini
 .DS_Store
