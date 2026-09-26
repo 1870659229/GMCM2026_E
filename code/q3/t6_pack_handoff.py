@@ -7,7 +7,7 @@
 
 包内结构：
   q3_handoff/00_导读与写作指引.md        队友先读这个
-  q3_handoff/{ANALYSIS_MODELING_REPORT,RESULTS_REPORT,CODE_OUTPUTS_MANIFEST}.md
+  q3_handoff/{TECHNICAL_REPORT,CODE_OUTPUTS_MANIFEST}.md
   q3_handoff/predictions/*.csv            附件4 预测与解释卡（含词级证据版）
   q3_handoff/metrics/*.json               全部汇总指标
   q3_handoff/tables/*.csv                 支撑表（留一扰动明细、稳定性）
@@ -44,8 +44,8 @@ CODE_ROOT = CODE_Q3_DIR.parent
 # (reports 下文件名, 包内路径)
 REPORT_FILES: Tuple[Tuple[str, str], ...] = (
     ("Q3_HANDOFF_GUIDE.md", f"{ZIP_ROOT}/00_导读与写作指引.md"),
-    ("ANALYSIS_MODELING_REPORT.md", f"{ZIP_ROOT}/ANALYSIS_MODELING_REPORT.md"),
-    ("RESULTS_REPORT.md", f"{ZIP_ROOT}/RESULTS_REPORT.md"),
+    ("HANDOFF_FULL_20260925.md", f"{ZIP_ROOT}/01_更新说明_20260925.md"),
+    ("TECHNICAL_REPORT.md", f"{ZIP_ROOT}/TECHNICAL_REPORT.md"),
     ("CODE_OUTPUTS_MANIFEST.md", f"{ZIP_ROOT}/CODE_OUTPUTS_MANIFEST.md"),
 )
 
@@ -65,6 +65,9 @@ METRIC_FILES: Tuple[Tuple[str, str], ...] = (
     ("q3_word_level_summary.json", "metrics/q3_word_level_summary.json"),
     ("q3_explain_stability.json", "metrics/q3_explain_stability.json"),
     ("q3_error_attribution.json", "metrics/q3_error_attribution.json"),
+    ("t10_summary.json", "metrics/t10_summary.json"),            # ★ 分极性 + 判别力（2026-09-25）
+    ("t11_pos_summary.json", "metrics/t11_pos_summary.json"),    # ★ 词性统计（2026-09-25）
+    ("t12_semantics_summary.json", "metrics/t12_semantics_summary.json"),  # ★ 语义描述（2026-09-25）
 )
 
 MODEL_FILES: Tuple[str, ...] = ("mat_q3_noaug.pt", "mat_q3_noaug_s43.pt", "mat_q3_noaug_s44.pt")

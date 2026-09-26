@@ -1,6 +1,6 @@
 """Q2-T31 容量档位消融：检验 1.36M 参数（d_model=128 + 1 层编码器）是否为瓶颈。
 
-**回答的问题**（`ANALYSIS_MODELING_REPORT.md` §6.3 的明文开口项）：
+**回答的问题**（`TECHNICAL_REPORT.md` §3.3 的明文开口项，结论见 §3.6）：
 "维度与层数为方案初值→实现取值的显式降档"——降档是否损失了性能？
 同时回应 `LITERATURE_BENCHMARK_SURVEY.md` 列出的差距之一：MulT/MISA 量级更大且多层。
 

@@ -32,7 +32,7 @@ def collect(with_features: bool) -> List[Tuple[Path, str]]:
     """返回 [(源文件, 包内路径)]。"""
     items: List[Tuple[Path, str]] = [
         (REPORT_DIR / "Q1_HANDOFF_GUIDE.md", f"{ZIP_ROOT}/00_导读与写作指引.md"),
-        (REPORT_DIR / "ANALYSIS_MODELING_REPORT.md", f"{ZIP_ROOT}/ANALYSIS_MODELING_REPORT.md"),
+        (REPORT_DIR / "TECHNICAL_REPORT.md", f"{ZIP_ROOT}/TECHNICAL_REPORT.md"),
         (REPORT_DIR / "CODE_OUTPUTS_MANIFEST.md", f"{ZIP_ROOT}/CODE_OUTPUTS_MANIFEST.md"),
         (C.OUT_DIR / "README_reproduce.md", f"{ZIP_ROOT}/README_reproduce.md"),
     ]

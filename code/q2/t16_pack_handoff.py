@@ -6,7 +6,7 @@
 
 包内结构：
   q2_handoff/00_导读与写作指引.md      队友先读这个
-  q2_handoff/{ANALYSIS_MODELING_REPORT,RESULTS_REPORT,Q2_V2_RESULTS,LITERATURE_BENCHMARK_SURVEY}.md
+  q2_handoff/{TECHNICAL_REPORT,Q2_V2_RESULTS,LITERATURE_BENCHMARK_SURVEY}.md
   q2_handoff/metrics/*.json            各实验指标（含 ★ 最终推荐口径 t18_super_ensemble_metrics）
   q2_handoff/tables/*.csv              全部结果表
   q2_handoff/figures/*.png             论文配图（300dpi PNG，样式见 code/academic_style.py）
@@ -40,8 +40,8 @@ CODE_CLOUD_DIR = CODE_ROOT / "_archive" / "cloud"   # 云端运维脚本归档�
 # (reports 下文件名, 包内路径)
 REPORT_FILES: Tuple[Tuple[str, str], ...] = (
     ("Q2_HANDOFF_GUIDE.md", f"{ZIP_ROOT}/00_导读与写作指引.md"),
-    ("ANALYSIS_MODELING_REPORT.md", f"{ZIP_ROOT}/ANALYSIS_MODELING_REPORT.md"),
-    ("RESULTS_REPORT.md", f"{ZIP_ROOT}/RESULTS_REPORT.md"),
+    ("HANDOFF_FULL_20260925.md", f"{ZIP_ROOT}/01_更新说明_20260925.md"),
+    ("TECHNICAL_REPORT.md", f"{ZIP_ROOT}/TECHNICAL_REPORT.md"),
     ("Q2_V2_RESULTS.md", f"{ZIP_ROOT}/Q2_V2_RESULTS.md"),
     ("LITERATURE_BENCHMARK_SURVEY.md", f"{ZIP_ROOT}/LITERATURE_BENCHMARK_SURVEY.md"),
     ("CODE_OUTPUTS_MANIFEST.md", f"{ZIP_ROOT}/CODE_OUTPUTS_MANIFEST.md"),
@@ -65,8 +65,17 @@ METRIC_FILES: Tuple[Tuple[str, str], ...] = (
     ("t18_tta_metrics.json", "metrics/t18_tta_metrics.json"),
     ("t19_threshold_calib.json", "metrics/t19_threshold_calib.json"),
     ("t20_datastructure.json", "metrics/t20_datastructure.json"),
+    ("t27_cls_ensemble.json", "metrics/t27_cls_ensemble.json"),
+    ("t29_module_ablation_stats.json", "metrics/t29_module_ablation_stats.json"),   # ★ 模块贡献多种子检验
     ("q2_predictions.csv", "predictions/q2_predictions.csv"),
     ("t18_final_a3_predictions.csv", "predictions/t18_final_a3_predictions.csv"),     # ★ 最终提交文件
+)
+
+# 2026-09-25 增补：逐 run 逐样本预测目录（npz/csv/json，不含模型权重）
+RUN_DIRS: Tuple[Tuple[str, str], ...] = (
+    ("t28_module_seeds", "runs/module_ablation"),
+    ("t30_imputation", "runs/imputation"),
+    ("t31_capacity", "runs/capacity"),
 )
 
 # 附件3 的 t8 微调档预测：由云端产物目录取用，单独入 predictions/
@@ -97,6 +106,11 @@ def collect() -> List[Tuple[Path, str]]:
             items.append((p, f"{ZIP_ROOT}/tables/{p.name}"))
     for p in sorted(C.FIG_DIR.glob("*.png")):
         items.append((p, f"{ZIP_ROOT}/figures/{p.name}"))
+    for src_dir, arc_dir in RUN_DIRS:
+        run_root = C.OUT_DIR / src_dir
+        for p in sorted(run_root.glob("*")):
+            if p.is_file() and p.suffix != ".pt":
+                items.append((p, f"{ZIP_ROOT}/{arc_dir}/{p.name}"))
     items.extend(_collect_cloud())
     for p in sorted(CODE_Q2_DIR.glob("*.py")):
         items.append((p, f"{ZIP_ROOT}/code/q2/{p.name}"))
