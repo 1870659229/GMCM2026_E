@@ -53,7 +53,13 @@ YLIM_SPAN_ACC: Tuple[float, float] = (0.55, 0.69)
 YLIM_AVAIL: Tuple[float, float] = (0.0, 0.75)
 LEGEND_NCOL_WIDE = 5
 LEGEND_NCOL_NARROW = 2
-GATE_PANELS_ASPECT = 1.10          # 三联图需要比 4:3 更扁才有标签空间
+# 三联内容改 2 行布局：(a)(b) 上行两列、(c) 下行跨两列。单行三联时每个面板只有
+# 31 mm 宽，而 (a) 右轴刻度 + (b) 左轴刻度 + (b) 轴标题必须挤在 26 mm 的缝里
+# （曾直接重叠）；改 2 行后面板宽 66 mm，横向条形也有整版心宽的舒展空间。
+GATE_WSPACE = 0.50                 # 上行两列的缝：(a) 右轴刻度 + (b) 左刻度 + 轴标题
+GATE_HSPACE = 0.55                 # 上下两行的留白：(a) 的 x 轴标题与 (c) 的标题要分开
+GATE_HEIGHT_RATIOS = (1.0, 0.86)   # 上行曲线 / 下行横向条形
+GATE_FIGSIZE: Tuple[float, float] = (float(ST.PAGE_WIDTH_IN), 4.10)
 BAR_LABEL_PAD = 0.006
 # 共享图例用的短标签：完整标签加长图例会撑破版心宽（tight bbox 会横向溢出）
 LEGEND_SHORT: Dict[str, str] = {
@@ -61,7 +67,6 @@ LEGEND_SHORT: Dict[str, str] = {
     "TA": "文本+音频", "TV": "文本+视觉", "AV": "音频+视觉", "TAV": "三模态段级",
 }
 SEV_LAST_HI = 150                  # 严重度分箱右端裁剪值（与 t6 口径一致）
-PANEL_WSPACE = 0.60                # 双 y 轴面板之间需要额外水平间距，避免轴标题互相侵占
 HIST_HEADROOM = 1.32               # 直方图顶端留白倍数（给判据说明留出空白带）
 
 
@@ -134,7 +139,10 @@ def fig_position_availability(abl: pd.DataFrame, avail: pd.DataFrame,
     ax.set_xticks(np.arange(len(labels)), labels)
     ax.set_ylabel("Accuracy")
     ax.set_ylim(*YLIM_SPAN_ACC)
-    _panel(ax, "(a) 缺失位置（文本缺失 30%）")
+    # (b) 面板有 x 轴标题而 (a) 没有，会让 (a) 下方多出一整行空白（图例锚定到全图
+    # 最下方文字）→ 把标题里的条件下移为 x 轴标题，两个面板底部文字层数对齐
+    ax.set_xlabel("文本缺失 30%")
+    _panel(ax, "(a) 缺失位置对比")
 
     # 8 个模态组合的长标签在版心宽下会互相挤压 → 改用横向条形
     ax = axes[1]
@@ -161,10 +169,14 @@ def fig_position_availability(abl: pd.DataFrame, avail: pd.DataFrame,
 
 def fig_train_gate_severity(hist: pd.DataFrame, gate: pd.DataFrame,
                             sev: pd.DataFrame) -> Path:
-    """左：逐轮训练/验证曲线；中：门控随视听可用率变化；右：按缺失严重度的错误率。"""
-    fig, axes = plt.subplots(1, 3, figsize=ST.strip(3, aspect=GATE_PANELS_ASPECT),
-                             gridspec_kw={"wspace": PANEL_WSPACE})
-    ax = axes[0]
+    """上行：(a) 逐轮训练/验证曲线、(b) 门控随视听可用率变化；下行：(c) 按缺失严重度的错误率。"""
+    fig, panels = plt.subplot_mosaic(
+        [["a", "b"], ["c", "c"]],
+        figsize=GATE_FIGSIZE,
+        gridspec_kw={"wspace": GATE_WSPACE, "hspace": GATE_HSPACE,
+                     "height_ratios": list(GATE_HEIGHT_RATIOS)},
+    )
+    ax = panels["a"]
     ax.plot(hist["epoch"], hist["train_loss"], marker="o", ms=ST.MARKER_SIZE, lw=ST.LINE_WIDTH,
             color=ST.COLOR["text"])
     ax.set_xlabel("轮次")
@@ -172,37 +184,42 @@ def fig_train_gate_severity(hist: pd.DataFrame, gate: pd.DataFrame,
     ax2 = ax.twinx()
     ax2.plot(hist["epoch"], hist["valid_acc"], marker="s", ms=ST.MARKER_SIZE, lw=ST.LINE_WIDTH,
              color=ST.COLOR["audio"])
-    ax2.set_ylabel("Accuracy", color=ST.COLOR["audio"])
+    # 右轴标题与 (b) 面板的左轴标题共处一条窄缝，会跨轴重叠 → 不写轴标题，
+    # 改由图例文案「Accuracy（右轴）」+ 右轴蓝色刻度共同指认，并把刻度标签收紧到轴边
+    ax2.tick_params(axis="y", pad=1.5)
     ax2.spines["top"].set_visible(False)
     best_ep = int(hist.loc[hist["valid_acc"].idxmax(), "epoch"])
     ax.axvline(best_ep, ls=":", lw=1.0, color=ST.COLOR["neutral"])
     _panel(ax, f"(a) 训练历史（最优第 {best_ep} 轮）")
 
-    ax = axes[1]
+    ax = panels["b"]
     keep = gate["av_keep_rate"] * 100
     for mod in C.MODALITIES:
         ax.plot(keep, gate[f"gate_{mod}"], marker=ST.COMBO_MARKER[mod[0].upper()],
                 ms=ST.MARKER_SIZE, lw=ST.LINE_WIDTH, color=ST.MODALITY_COLOR[mod])
     ax.set_xlabel("视听模态保留率 / %")
     ax.set_ylabel("门控权重")
+    ax.tick_params(axis="y", pad=1.5)
     _panel(ax, "(b) 门控随可用率变化")
 
-    # 5 个分箱标签在窄面板里横排会互相挤压 → 改用横向条形
-    ax = axes[2]
+    # 5 个分箱标签横排会互相挤压 → 改用横向条形；跨两列后条形舒展
+    ax = panels["c"]
     ypos = np.arange(len(sev))
     bars = ax.barh(ypos, sev["error_rate"], color=ST.COLOR["accent"], height=0.62)
     ax.set_yticks(ypos, [_sev_label(lo, hi) for lo, hi in zip(sev["valid_pos_lo"],
                                                               sev["valid_pos_hi"])])
     ax.invert_yaxis()
+    # 顶部多留白：否则 (c) 的标题会贴住第一行分箱标签（实测仅 0.5 mm）
+    ax.set_ylim(len(sev) - 0.4, -0.9)
     ax.set_xlabel("错误率")
-    ax.set_xlim(0, float(sev["error_rate"].max()) * 1.42)
+    ax.set_xlim(0, float(sev["error_rate"].max()) * 1.30)
     for rect, n in zip(bars, sev["n"]):
         ax.text(rect.get_width() + 0.008, rect.get_y() + rect.get_height() / 2,
                 f"n={int(n)}", va="center", fontsize=ST.NOTE_FONT_SIZE)
     _panel(ax, "(c) 缺失严重度与错误率", grid_axis="x")
 
     handles = [ST.proxy(ST.COLOR["text"], "-", "o", "损失"),
-               ST.proxy(ST.COLOR["audio"], "-", "s", "Accuracy")]
+               ST.proxy(ST.COLOR["audio"], "-", "s", "Accuracy（右轴）")]
     handles += [ST.proxy(ST.MODALITY_COLOR[m], ST.COMBO_LINESTYLE[m[0].upper()],
                          ST.COMBO_MARKER[m[0].upper()], f"{ST.MODALITY_CN[m]}门控")
                 for m in C.MODALITIES]

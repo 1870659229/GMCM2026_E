@@ -53,7 +53,7 @@ TICK_LABEL_SIZE: float = 8.0
 LEGEND_FONT_SIZE: float = 8.0
 PANEL_LABEL_SIZE: float = 9.0
 NOTE_FONT_SIZE: float = 7.5
-LEGEND_GAP_PT: float = 5.0           # 图例顶边与最下方轴文字之间的固定间距（pt）
+LEGEND_GAP_PT: float = 4.0           # 图例顶边与最下方轴文字之间的固定间距（pt）
 
 # ------------------------------------------------------------------ 版心尺寸模型
 PAGE_WIDTH_IN: float = 5.77          # A4 版心宽：21 − 2×3.17 cm
@@ -333,8 +333,11 @@ def _text_boxes(ax: Axes, renderer) -> List[Tuple[str, Any]]:
     """轴上参与重叠判定的文字：轴标题、面板标签、刻度标签、面板注释。"""
     cands: List[Any] = [ax.xaxis.label, ax.yaxis.label, ax.title,
                         getattr(ax, "_left_title", None)]
-    cands += _in_range_ticklabels(ax.xaxis, *ax.get_xlim())
-    cands += _in_range_ticklabels(ax.yaxis, *ax.get_ylim())
+    # 轴整体隐藏时（`twinx()` 的对称轴）其刻度标签不渲染，须排除
+    if ax.xaxis.get_visible():
+        cands += _in_range_ticklabels(ax.xaxis, *ax.get_xlim())
+    if ax.yaxis.get_visible():
+        cands += _in_range_ticklabels(ax.yaxis, *ax.get_ylim())
     cands += list(ax.texts)
     return [(t.get_text(), t.get_window_extent(renderer))
             for t in cands if t is not None and t.get_visible() and t.get_text()]
@@ -358,6 +361,26 @@ def _lint_legend(fig: Figure, legends: Sequence[Legend], renderer) -> List[str]:
     return issues
 
 
+def _lint_cross_axes(fig: Figure, renderer) -> List[str]:
+    """不同轴之间的文字重叠（同一轴内部已由逐轴检查覆盖）。
+
+    典型漏检场景：双 y 轴面板的**右轴标题**与相邻面板的**左轴标题**共处一条
+    窄缝，逐轴检查看不见彼此。`twinx()` 会新增一个轴，必须跨轴比较。
+    """
+    per_ax = [(i, _text_boxes(ax, renderer)) for i, ax in enumerate(fig.axes)]
+    issues: List[str] = []
+    for ia in range(len(per_ax)):
+        for ib in range(ia + 1, len(per_ax)):
+            idx_a, boxes_a = per_ax[ia]
+            idx_b, boxes_b = per_ax[ib]
+            for ta, box_a in boxes_a:
+                for tb, box_b in boxes_b:
+                    if _overlap(box_a, box_b):
+                        issues.append(f"轴{idx_a} 与轴{idx_b} 文字重叠："
+                                      f"{ta[:14]!r} ↔ {tb[:14]!r}")
+    return issues
+
+
 def lint(fig: Figure) -> List[str]:
     """导出前自检：文字重叠、图例遮挡、缺失面板标签。"""
     try:
@@ -375,6 +398,7 @@ def lint(fig: Figure) -> List[str]:
                     issues.append(f"轴{idx} 文字重叠：{boxes[i][0][:16]!r} "
                                   f"↔ {boxes[j][0][:16]!r}")
         issues += _lint_text_vs_data(ax, renderer, idx)
+    issues += _lint_cross_axes(fig, renderer)
     legends = [lg for lg in list(fig.legends) + [a.get_legend() for a in fig.axes]
                if lg is not None and lg.get_visible()]
     issues += _lint_legend(fig, legends, renderer)
