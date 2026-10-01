@@ -22,6 +22,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import pickle
 import re
@@ -249,8 +250,15 @@ def main() -> int:
     with pkl_path.open("wb") as fh:
         pickle.dump(feats, fh, protocol=4)
     npz_path = C.FEAT_DIR / "q1_features.npz"
-    np.savez_compressed(npz_path, **{k: v for k, v in feats.items()
-                                     if isinstance(v, np.ndarray)})
+    # 除 ndarray 外，另存「样本编号」与「元信息」：题面(一)2 要求
+    #   "样本编号、模态文件与输出特征是否一一对应" ⇒ id 必须随特征文件走，
+    #   不能只靠外挂 manifest.csv 的行序。二者存为定长字符串数组，读取无需 allow_pickle。
+    _ids = [str(s) for s in feats["id"]]
+    _id_arr = np.asarray(_ids, dtype=f"<U{max(len(s) for s in _ids)}")
+    _meta_arr = np.asarray(json.dumps(feats["meta"], ensure_ascii=False))
+    np.savez_compressed(npz_path, id=_id_arr, meta=_meta_arr,
+                        **{k: v for k, v in feats.items()
+                           if isinstance(v, np.ndarray)})
     logger.info("特征文件已保存: %s (%.1f MB) / %s (%.1f MB)",
                 pkl_path.name, pkl_path.stat().st_size / 1e6,
                 npz_path.name, npz_path.stat().st_size / 1e6)
