@@ -181,6 +181,7 @@ r=0.7 时 +1.39pp [−0.45, +3.18]（点估计为正但种子 sd 1.54pp，不能
 | 10 | `t10_polarity_discrimination.py` | **分极性模态作用差异（题面四(一)4.(3)）+ 归因量判别力对比**：Part A 按真实标签（验证集 150 条）/预测极性（附件4 20 条）分组，bootstrap 95% CI + 置换检验；Part B 在同一批样本上对比 注意力质量／门控／梯度／遮蔽敏感度 的逐样本模态区分度（含主干模型自检） | `tables/t10_polarity_contribution.csv`、`t10_permutation.csv`、`t10_discrimination.csv`、`t10_sample_level.csv`、`figures/fig_q3_polarity_contribution.png`、`fig_q3_discrimination.png`、`output/q3/t10_summary.json` |
 | 11 | `t11_pos_statistics.py` | **词级证据词性统计（2026-09-25 增补）**：NLTK 平均感知机标注器（整句标注+词形回查），证据词 vs 全句实词的词性构成 + Fisher 精确富集检验；把"词典重合率未提升"转化为解释性发现 | `tables/t11_pos_statistics.csv`、`output/q3/t11_pos_summary.json`、`figures/fig_q3_pos_distribution.png` |
 | 12 | `t12_evidence_semantics.py` | **关键证据语义描述（2026-09-25 增补，解释卡新增 2 列）**：语音段→openSMILE eGeMAPSv02 LLD（基频/响度/HNR，相对全片基线的 z 值）→"基频升高(+1.2σ)"类中文描述；视觉帧→OpenFace 17 AU+3 头姿→"嘴角上扬 +2.1σ"类描述；阈值 \|z\|≥0.5 取 top-2 | 解释卡 `evidence_audio_desc`/`evidence_vision_desc` 两列、`tables/t12_evidence_semantics.csv`（636 行明细）、`output/q3/t12_semantics_summary.json` |
+| 13 | `t13_fragment_importance.py` | **主要参考模态内局部片段重要性分布（2026-09-26 增补，补齐赛题 Q3-(3) 逐字要求）**：(a) 三模态证据片段 top-1 占比跨样本分布（箱线+散点，文本 n=18／语音 n=20／视觉 n=19）；(b) 文本词级 top-k 累计贡献曲线（k≤12，中位数+四分位带，top-5 累计中位 0.655）。词级数据覆盖 18/20（wordlevel 表缺 07、18） | `tables/t13_fragment_importance.csv`（20 行）、`figures/fig_q3_fragment_importance.png` |
 
 > 另：`code/t26_pred_distribution_figure.py`（根目录，**跨问题**）读两份预测 CSV，出两张"预测分布展示图"——
 > 附件3（30 条，属问题2）→ `output/q2/figures/fig_q2_a3_pred_distribution.png`；

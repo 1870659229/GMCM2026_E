@@ -343,11 +343,13 @@ MAT（Missing-Aware Transformer）结构含四个组件（Q3 共享前三个）�
 
 **组件2——缺失感知注入（结构层创新）**：掩码 $M$ 拼接进输入嵌入（$[x_i; M_i]$）而非仅作注意力掩码——模型可显式"感知"哪里缺失并调整表征。
 
-**组件3——跨模态融合**：MulT 风格 cross-modal attention（text←audio, text←vision, audio←text, vision←text 双向 4 路）+ **动态模态门控**：
+**组件3——跨模态融合**：MulT 风格 cross-modal attention（三个模态两两之间双向，共 **6 路**定向注意力：text→audio、text→vision、audio→text、audio→vision、vision→text、vision→audio；每个目标模态顺序聚合另外两个模态）+ **动态模态门控**：
 
 $$g_m = \sigma\left(W_g \cdot \frac{1}{L}\sum_i M_{m,i}\right), \quad \tilde{h} = \sum_m g_m' h_m$$
 
 缺失率越高模态权重越低，剩余模态自适应补偿。
+
+> **路数与贡献实测核对（2026-09-26）。** 路数由 `code/q2/t2_mat.py` 的 `for t in C.MODALITIES for s in C.MODALITIES if t != s` 生成，取 `C.MODALITIES = ('text','audio','vision')` 故为 3×2 = **6**；实测 `len(model.cross) == 6`，且 forward hook 计数显示 6 个模块在前向中各被调用 1 次（真正执行的分支数 = 6），6 路参数均收到非零梯度（grad_norm 0.059 至 0.153）。**逐路消融**（把该路替换为恒等，验证集 728 条，Q2 主干 `mat_full.pt`）：移除全部 6 路 Acc 0.6484 → 0.6140（**−3.43 pp**，超过 1.77 pp 的 Acc 标准误，显著）；只移除含文本的 4 路得 −3.02 pp；只移除音频↔视觉 2 路得 −0.96 pp（不显著）。即**整块跨模态注意力贡献显著，而其中音频↔视觉两路在 728 条的分辨率下不可分辨**——与 §3.6 模块级机制增益不显著的结论一致。注意：本次核对同时更正了本节原先把路数写成"双向 4 路"的错误。
 
 **组件4——预测头（多任务）**：回归头（L1 损失，直接优化 MAE）+ 分类头（CE），联合损失 $L = \lambda_1 L_1 + \lambda_2 L_{\text{CE}}$。（多任务学习框架：Caruana, Machine Learning 1997，见 §7.5.1。）
 
