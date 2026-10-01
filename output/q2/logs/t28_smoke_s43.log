@@ -1,7 +1,0 @@
-2026-09-25 10:51:49,550 [INFO] 种子=43｜条件数=3｜输出目录=t28_smoke｜权重落盘=False
-D:\py_project\GMCM2026_E\code\q2\t2_mat.py:55: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
-  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
-2026-09-25 10:52:07,830 [INFO] epoch 1/1 loss=1.2342 | valid acc=0.5893 f1=0.4423 mae=0.6466 pearson=0.5972 | 14.4s
-2026-09-25 10:52:07,837 [INFO] [G1 s43] 训练完成：最优第 1 轮 acc=0.5893（17.8s）［smoke：权重未落盘］
-2026-09-25 10:52:08,889 [INFO] [G1 s43] 网格完成 3 条件（1.0s）→ G1_s43.csv
-2026-09-25 10:52:08,893 [INFO] 元信息 → d:\py_project\GMCM2026_E\output\q2\t28_smoke\meta_s43.json

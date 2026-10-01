@@ -1,21 +1,0 @@
-2026-09-24 19:38:28,838 [INFO] 设备=cuda 变体=rdrop 种子=47
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 32033.56it/s]
-[transformers] [1mBertModel LOAD REPORT[0m from: /root/gmcm/models/bert-base-uncased
-Key                                        | Status     |  | 
--------------------------------------------+------------+--+-
-cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
-cls.seq_relationship.bias                  | UNEXPECTED |  | 
-cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
-cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
-cls.predictions.bias                       | UNEXPECTED |  | 
-cls.seq_relationship.weight                | UNEXPECTED |  | 
-cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
-cls.predictions.decoder.weight             | UNEXPECTED |  | 
-
-Notes:
-- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-/usr/local/lib/python3.11/dist-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
-  warnings.warn(
-2026-09-24 19:38:32,152 [INFO] 可训参数 110.84M / 总参数 110.84M
-2026-09-24 19:39:19,081 [INFO] epoch 1/10 loss=1.2864 acc=0.6140 宏F1=0.4703 加权F1=0.5277 mae=0.6428 corr=0.6026 | 42.6s
-2026-09-24 19:40:06,259 [INFO] epoch 2/10 loss=1.0162 acc=0.6195 宏F1=0.5062 加权F1=0.5568 mae=0.5589 corr=0.6837 | 44.2s

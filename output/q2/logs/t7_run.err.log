@@ -1,25 +1,0 @@
-2026-09-24 12:29:29,758 [INFO] ÑµÁ· 3395 Ìõ / ÑéÖ¤ 728 Ìõ£»BERT À´×Ô bert-base-uncased
-2026-09-24 12:29:29,759 [INFO] ÊäÈëÑùÀıÇ° 6 ¸ö token id£¨Ó¦º¬ [CLS]=101£©: [101, 3145, 7545, 2216, 4127, 1997]
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 199/199 [00:00<00:00, 74630.41it/s]
-[transformers] [1mBertModel LOAD REPORT[0m from: d:\py_project\GMCM2026_E\models\bert-base-uncased
-Key                                        | Status     |  | 
--------------------------------------------+------------+--+-
-cls.seq_relationship.weight                | UNEXPECTED |  | 
-cls.seq_relationship.bias                  | UNEXPECTED |  | 
-cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
-cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
-cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
-cls.predictions.decoder.weight             | UNEXPECTED |  | 
-cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
-cls.predictions.bias                       | UNEXPECTED |  | 
-
-Notes:
-- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-2026-09-24 12:29:34,388 [INFO] ¿ÉÑµÁ·²ÎÊı 109.6M / ×Ü²ÎÊı 109.6M
-2026-09-24 12:33:27,063 [INFO] epoch 1/4 loss=1.3047 | valid acc=0.6058 ºêF1=0.4631 ¼ÓÈ¨F1=0.5212 mae=0.6161 pearson=0.6746 | 237s
-2026-09-24 12:38:24,267 [INFO] epoch 2/4 loss=0.8172 | valid acc=0.6346 ºêF1=0.5780 ¼ÓÈ¨F1=0.6116 mae=0.5675 pearson=0.6926 | 534s
-2026-09-24 12:44:30,233 [INFO] epoch 3/4 loss=0.5905 | valid acc=0.6470 ºêF1=0.6070 ¼ÓÈ¨F1=0.6356 mae=0.5628 pearson=0.6899 | 900s
-2026-09-24 12:49:33,690 [INFO] epoch 4/4 loss=0.4571 | valid acc=0.6429 ºêF1=0.5968 ¼ÓÈ¨F1=0.6275 mae=0.5833 pearson=0.6832 | 1204s
-2026-09-24 12:49:33,699 [INFO] ÑéÖ¤ Acc Á¬Ğø 1 ÂÖÎ´ÌáÉı£¬ÔçÍ£ÓÚµÚ 4 ÂÖ
-2026-09-24 12:49:34,393 [INFO] ×îÓÅÂÖ=3 acc=0.6470 ºêF1=0.6070 ¼ÓÈ¨F1=0.6356 mae=0.5628 pearson=0.6899£»×ÜºÄÊ± 1204.4s
-2026-09-24 12:49:34,402 [INFO] ²ú³ö ¡ú d:\py_project\GMCM2026_E\output\q2\t7_finetune_text_metrics.json / d:\py_project\GMCM2026_E\output\q2\tables\t7_finetune_text_history.csv

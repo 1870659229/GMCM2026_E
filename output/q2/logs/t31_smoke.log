@@ -1,6 +1,0 @@
-2026-09-25 11:41:41,834 [INFO] 种子=42｜档位=['CAP_64L1']｜条件数=3｜输出=t31_smoke
-D:\py_project\GMCM2026_E\code\q2\t2_mat.py:55: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
-  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
-2026-09-25 11:41:51,275 [INFO] epoch 1/1 loss=1.2251 | valid acc=0.5769 f1=0.4247 mae=0.6787 pearson=0.5884 | 7.8s
-2026-09-25 11:41:51,280 [INFO] [CAP_64L1 s42] 训练完成：最优第 1 轮 acc=0.5769（8.9s）
-2026-09-25 11:41:51,981 [INFO] [CAP_64L1 s42] 完成 3 条件 → CAP_64L1_s42

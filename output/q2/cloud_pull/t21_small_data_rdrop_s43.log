@@ -1,27 +1,0 @@
-2026-09-24 19:34:09,984 [INFO] 设备=cuda 变体=rdrop 种子=43
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 30039.10it/s]
-[transformers] [1mBertModel LOAD REPORT[0m from: /root/gmcm/models/bert-base-uncased
-Key                                        | Status     |  | 
--------------------------------------------+------------+--+-
-cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
-cls.predictions.bias                       | UNEXPECTED |  | 
-cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
-cls.predictions.decoder.weight             | UNEXPECTED |  | 
-cls.seq_relationship.bias                  | UNEXPECTED |  | 
-cls.seq_relationship.weight                | UNEXPECTED |  | 
-cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
-cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
-
-Notes:
-- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-/usr/local/lib/python3.11/dist-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
-  warnings.warn(
-2026-09-24 19:34:13,243 [INFO] 可训参数 110.84M / 总参数 110.84M
-2026-09-24 19:35:00,397 [INFO] epoch 1/10 loss=1.2930 acc=0.6003 宏F1=0.4553 加权F1=0.5127 mae=0.6394 corr=0.6261 | 43.4s
-2026-09-24 19:35:45,093 [INFO] epoch 2/10 loss=1.0154 acc=0.6030 宏F1=0.4622 加权F1=0.5195 mae=0.5932 corr=0.6745 | 41.6s
-2026-09-24 19:36:25,542 [INFO] epoch 3/10 loss=0.8098 acc=0.6168 宏F1=0.5308 加权F1=0.5754 mae=0.6280 corr=0.6696 | 37.1s
-2026-09-24 19:37:08,839 [INFO] epoch 4/10 loss=0.6607 acc=0.6264 宏F1=0.5860 加权F1=0.6161 mae=0.6109 corr=0.6749 | 39.6s
-2026-09-24 19:38:01,903 [INFO] epoch 5/10 loss=0.5491 acc=0.6236 宏F1=0.6189 加权F1=0.6335 mae=0.5710 corr=0.6881 | 43.8s
-2026-09-24 19:38:44,524 [INFO] epoch 6/10 loss=0.4625 acc=0.6291 宏F1=0.6111 加权F1=0.6347 mae=0.5715 corr=0.6890 | 42.6s
-2026-09-24 19:39:29,295 [INFO] epoch 7/10 loss=0.3902 acc=0.6250 宏F1=0.6056 加权F1=0.6304 mae=0.5567 corr=0.6888 | 42.0s
-2026-09-24 19:40:13,686 [INFO] epoch 8/10 loss=0.3393 acc=0.6277 宏F1=0.6154 加权F1=0.6360 mae=0.5725 corr=0.6831 | 44.4s
