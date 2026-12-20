@@ -92,6 +92,8 @@ tools/OpenFace_2.2.0_win_x64/                    # 视觉特征提取（Q1）
 python code/q1/t1_fetch_models.py
 ```
 
+**权重备份**：`output/q2`、`output/q3` 下被 `.gitignore` 排除的 18 个微调权重（`.pt`，约 925 MiB）已托管到私有 HuggingFace 仓库 [`Shiguo2026/GMCM2026_E-weights`](https://huggingface.co/Shiguo2026/GMCM2026_E-weights)，含文本塔微调权重 `output/q2/bert_text_ft.pt`（约 418 MiB）与融合模型微调权重 `output/q2/cloud/final/q2/mat_mm_ft.pt`（约 423 MiB）。仓库目录结构与本项目一致，逐文件大小与 sha256 见该仓库 `README.md`。
+
 ### 4.2 路径配置
 
 脚本默认根目录为 `d:/py_project/GMCM2026_E`，换机器时用环境变量覆盖（无需改代码）：
